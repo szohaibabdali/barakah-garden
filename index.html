@@ -855,11 +855,10 @@
       pinHash: pinHash('1234'),
       currency: 'QAR',
       people: [
+        // v27: a new family starts small — two parents and one kid; parents add more in Parent Mode → Members
         freshPerson('Dad', '🦉', 'berry', 'parent'),
         freshPerson('Mum', '🐨', 'teal', 'parent'),
-        freshPerson('Kid 1', '🦇', 'coral', 'kid'),
-        freshPerson('Kid 2', '🕷️', 'moss', 'kid'),
-        freshPerson('Kid 3', '🦸\u200d♀️', 'plum', 'kid')
+        freshPerson('Kid 1', '🦇', 'coral', 'kid')
       ],
       dailyItems: DEFAULT_DAILY_ITEMS.map(function(it){ return Object.assign({}, it); }),
       rewards: DEFAULT_REWARDS.concat(REWARD_PACK_V2).map(function(r){ return Object.assign({}, r); }),
@@ -5509,7 +5508,7 @@
       .then(function(){
         FAM.busy = false; lsSet('bg_family', fid); try{ localStorage.removeItem('bg_skip_legacy'); }catch(e){}
         startFamily(fid);
-        showToast('Your family garden is ready 🌱 Open Parent Mode (PIN 1234) to add your kids');
+        showToast('Your family garden is ready 🌱 Open Parent Mode (PIN 1234) → Members to rename and add family');
       })
       .catch(function(e){
         console.warn(e); FAM.busy = false;
