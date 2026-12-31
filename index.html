@@ -37,6 +37,7 @@
   var FAMILY_ID = null;   // chosen when the app starts (see "families (v25)")
   // 3) v26: the Google account(s) of the app owner. Only these accounts see the
   //    "App owner" dashboard (Parent Mode → 🔐 Devices) with numbers for all families.
+  //    v27: these accounts also approve, block or delete every new family.
   var APP_OWNER_EMAILS = ["szoabdali@gmail.com"];
 </script>
 <style>
@@ -660,6 +661,119 @@
   .rp-grid div{background:var(--cream,#FFF7E3);border-radius:12px;padding:8px;text-align:center;}
   .rp-grid b{display:block;font-family:'Baloo 2',sans-serif;font-size:20px;color:var(--accent);}
   .rp-grid small{font-size:11px;font-weight:700;color:var(--ink-soft);}
+
+  /* ===== v28: family specials ===== */
+  .tt-card{padding:10px 12px;}
+  .tt-row{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;border-bottom:1px dashed var(--line);padding:9px 2px;text-align:left;font:inherit;color:var(--ink);position:relative;}
+  .tt-row:last-of-type{border-bottom:0;}
+  .tt-time{width:62px;font-weight:800;font-size:12.5px;color:var(--ink-soft);}
+  .tt-dot{width:12px;height:12px;border-radius:50%;border:3px solid var(--line);flex:none;}
+  .tt-ic{font-size:20px;}
+  .tt-lab{flex:1;min-width:0;font-weight:700;font-size:14px;}
+  .tt-lab small{display:block;font-size:11px;font-weight:800;color:var(--ink-soft);}
+  .tt-pts{font-weight:800;color:var(--accent,var(--moss));font-size:13px;}
+  .tt-row.done{opacity:.75;} .tt-row.done .tt-dot{background:var(--moss);border-color:var(--moss);}
+  .tt-row.pending .tt-dot{background:var(--sun);border-color:var(--sun);}
+  .tt-row.late .tt-lab small{color:var(--coral);}
+  .tt-row.later{opacity:.6;}
+  .tt-row.next{background:linear-gradient(90deg,rgba(245,185,62,.18),transparent);border-radius:12px;}
+  .tt-row.next .tt-dot{border-color:var(--sun);animation:ttPulse 1.4s infinite;}
+  @keyframes ttPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,185,62,.6);}50%{box-shadow:0 0 0 6px rgba(245,185,62,0);}}
+  .pet-pick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}
+  .pet-opt{background:var(--cream);border:1px solid var(--line);border-radius:14px;font-size:28px;padding:6px 0;}
+  .pet-opt small{display:block;font-size:10.5px;font-weight:800;color:var(--ink-soft);}
+  .pet-row{display:flex;gap:12px;align-items:center;}
+  .pet-stage{position:relative;width:104px;height:104px;flex:none;border-radius:50%;border:0;background:radial-gradient(circle at 50% 70%,#E8F5DD,#FFFBF2);box-shadow:inset 0 -8px 0 rgba(63,125,88,.12);}
+  .pet-e{display:block;line-height:1;animation:petBob 2.6s ease-in-out infinite;}
+  .pet-x{position:absolute;top:2px;right:6px;font-size:22px;}
+  .pet-mood{position:absolute;bottom:2px;left:4px;font-size:20px;}
+  .pet-hearts{position:absolute;top:-6px;left:0;right:0;text-align:center;animation:petHearts 1.2s ease-out forwards;}
+  .pet-say{margin-top:8px;background:var(--cream);border-radius:12px;padding:8px 10px;font-weight:700;font-size:13.5px;}
+  @keyframes petBob{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+  @keyframes petHearts{from{opacity:1;transform:translateY(0);}to{opacity:0;transform:translateY(-26px);}}
+  .mission{display:flex;align-items:center;gap:12px;width:100%;border-radius:18px;padding:12px 14px;margin-bottom:12px;text-align:left;font:inherit;}
+  .mission.sealed{background:linear-gradient(135deg,#8B3A62,#C8452F);color:#fff;border:0;box-shadow:var(--shadow);animation:misWiggle 2.4s ease-in-out infinite;}
+  .mission.sealed b{display:block;font-size:15px;} .mission.sealed small{opacity:.9;font-weight:700;}
+  .mission-env{font-size:34px;}
+  .mission.open{display:block;background:#FFF4E5;border:2px dashed var(--berry);}
+  .mission-h{font-weight:800;color:var(--berry);margin-bottom:4px;} .mission-t{font-size:16px;font-weight:700;margin-bottom:8px;}
+  @keyframes misWiggle{0%,90%,100%{transform:rotate(0);}93%{transform:rotate(-1.5deg);}96%{transform:rotate(1.5deg);}}
+  .celebrate{text-align:center;} .cel-ic{font-size:64px;animation:petBob 1.6s infinite;}
+  .cel-badge{display:inline-block;background:var(--sun);border-radius:20px;padding:5px 12px;font-weight:800;margin:4px 0 12px;}
+  .powers{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+  .power{background:#F2F2EE;border-radius:14px;padding:8px 4px;text-align:center;opacity:.55;}
+  .power.on{background:#FFF1D6;opacity:1;box-shadow:0 0 0 2px var(--sun) inset;}
+  .power span{font-size:22px;display:block;} .power small{display:block;font-size:10.5px;font-weight:800;line-height:1.2;} .power i{font-size:10px;color:var(--ink-soft);font-style:normal;}
+  .ava.aura2 svg.hero,.tile-ava.aura2 svg.hero{filter:drop-shadow(0 0 4px rgba(255,255,255,.95)) drop-shadow(0 0 6px rgba(245,185,62,.5));}
+  .ava.aura3 svg.hero,.tile-ava.aura3 svg.hero{filter:drop-shadow(0 0 8px rgba(245,185,62,.9));}
+  .ava.aura5 svg.hero,.tile-ava.aura5 svg.hero,.ava.aura7 svg.hero,.tile-ava.aura7 svg.hero,.ava.aura9 svg.hero,.tile-ava.aura9 svg.hero{animation:rainbowAura 4s linear infinite;}
+  .ava.aura7::before,.tile-ava.aura7::before,.ava.aura9::before,.tile-ava.aura9::before{content:'👑';position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:20px;z-index:2;}
+  .ava.aura9::after,.tile-ava.aura9::after{content:'🔥';position:absolute;bottom:-6px;left:-6px;font-size:18px;}
+  .ava,.tile-ava{position:relative;}
+  @keyframes rainbowAura{0%{filter:drop-shadow(0 0 8px #F2735E);}33%{filter:drop-shadow(0 0 8px #F5B93E);}66%{filter:drop-shadow(0 0 8px #3F8A8C);}100%{filter:drop-shadow(0 0 8px #F2735E);}}
+  .mem-line{position:relative;padding-left:14px;border-left:3px solid var(--line);margin-left:6px;}
+  .mem-item{position:relative;margin-bottom:14px;}
+  .mem-item::before{content:'';position:absolute;left:-22px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--sun);border:3px solid #fff;}
+  .mem-date{font-size:12px;font-weight:800;color:var(--ink-soft);margin-bottom:4px;}
+  .mem-card{padding:10px;} .mem-card img{width:100%;border-radius:12px;display:block;margin-bottom:8px;}
+  .mem-ph{height:140px;border-radius:12px;background:#F2F2EE;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:8px;}
+  .mem-cap{font-weight:800;font-size:15px;}
+  .mem-home{display:flex;align-items:center;gap:12px;width:100%;font:inherit;color:var(--ink);}
+  .mem-home b{display:block;} .mem-home small{color:var(--ink-soft);font-weight:700;}
+  .own-row{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 0;text-align:left;font:inherit;color:var(--ink);}
+  .own-row small{display:block;color:var(--ink-soft);font-weight:700;font-size:11.5px;}
+  .own-body{padding:10px 4px;} .own-ar{font-family:'Amiri',serif;font-size:22px;line-height:1.8;margin-bottom:6px;}
+  .shop-cats{display:flex;gap:6px;overflow-x:auto;padding:4px 0 2px;margin-top:12px;scrollbar-width:none;}
+  .shop-cats .seg-btn{white-space:nowrap;flex:none;}
+  .ptab.special{background:linear-gradient(135deg,#2E9E5B,#14532D);color:#fff;}
+  /* Founding Family layout — GREEN first, olive second, a touch of blue
+     green  #14532D #1E7A43 #2E9E5B #6CC48A #DDF3E4
+     olive  #4A5726 #7A8A3E #C9D3A0
+     blue   #2F6690 #E3EEF6 (small accents only) */
+  body.founder{--moss:#1E7A43;--moss-dark:#14532D;--teal:#2F6690;--berry:#1E7A43;--sun:#9FB548;
+    --sky-1:#DDF3E4;--sky-2:#EEF5E4;--cream:#F6FBF3;--line:#CFE6D4;--ink:#16291C;--ink-soft:#4F6655;
+    --shadow:0 10px 26px rgba(20,83,45,0.14);}
+  body.founder #app-root{background:linear-gradient(180deg,#D6F0DE 0%,#EAF6E4 50%,#F6FBF3 100%);}
+  body.founder .card{border-color:#CFE6D4;}
+  body.founder .tabbar{border-top:3px solid #2E9E5B;background:#F6FBF3;}
+  body.founder .tabbtn.active{color:#1E7A43;}
+  body.founder .btn-primary{background:linear-gradient(135deg,#2E9E5B,#14532D);}
+  body.founder .btn-secondary{border-color:#BFE3CA;color:#14532D;}
+  body.founder .section-title{color:#14532D;}
+  body.founder .profile{background:linear-gradient(160deg,#F6FBF3,#DDF3E4);}
+  body.founder .xp-fill{background:linear-gradient(90deg,#6CC48A,#1E7A43);}
+  body.founder .ptab.active{background:#1E7A43;color:#fff;}
+  body.founder .tt-row.next{background:linear-gradient(90deg,rgba(46,158,91,.18),transparent);}
+  body.founder .tt-row.next .tt-dot{border-color:#2E9E5B;}
+  body.founder .ln-gem{background:linear-gradient(160deg,#EAF6E4,#DDF3E4);border-color:#A9D8B6;}
+  body.founder .ln-gem-h{color:#1E7A43;}
+  body.founder .star-bonus-card{border-color:#2E9E5B;}
+  body.founder .star-bonus-btn{background:linear-gradient(90deg,#2E9E5B,#7A8A3E);}
+  body.founder .star-bonus-btn:disabled{background:#D6EBDC;color:#3E5A47;opacity:1;animation:none;}
+  .founder-home .crest{background:radial-gradient(circle at 88% 8%,rgba(227,238,246,.30),transparent 40%),linear-gradient(140deg,#14532D 0%,#1E7A43 45%,#2E9E5B 78%,#7A8A3E 100%);color:#fff;border-radius:26px;padding:16px 16px 14px;box-shadow:0 14px 30px rgba(20,83,45,.32);margin-bottom:14px;position:relative;overflow:hidden;}
+  .founder-home .crest::after{content:'بركة';position:absolute;right:-6px;bottom:-26px;font-family:'Amiri',serif;font-size:96px;color:rgba(221,243,228,.18);}
+  .crest-top{display:flex;justify-content:space-between;align-items:center;}
+  .crest-badge{background:linear-gradient(135deg,#DDF3E4,#6CC48A);color:#0F3D21;font-weight:800;font-size:12px;border-radius:20px;padding:4px 10px;box-shadow:0 2px 0 rgba(0,0,0,.15);}
+  .founder-home .crest .btn-ghost{color:#fff;border-color:rgba(255,255,255,.4);}
+  .crest-greet{margin-top:10px;font-weight:700;opacity:.92;}
+  .crest-title{font-size:30px;line-height:1.05;color:#E8F8EC;}
+  .founder-home .crest .next-prayer,.founder-home .crest .hijri{color:#DDF3E4;}
+  .crest-stars{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;position:relative;z-index:1;}
+  .crest-stars div{background:rgba(230,239,246,.16);border:1px solid rgba(230,239,246,.30);border-radius:14px;padding:7px 9px;}
+  .crest-stars small{display:block;font-size:11px;font-weight:800;opacity:.9;} .crest-stars b{font-size:14px;}
+  .founder-home .hero-tile{background:linear-gradient(180deg,#fff 60%,#EEF8F0);}
+  .founder-home .tile-next{background:#E3EEF6;color:#2F6690;}
+  .founder-home .tile-bar{background:#DDEFE2;}
+  .founder-home .mem-home{background:linear-gradient(135deg,#DDF3E4,#EEF5E4);}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+  .hero-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;border:0;border-radius:22px;padding:14px 8px 10px;box-shadow:var(--shadow);border-top:6px solid var(--k);font:inherit;color:var(--ink);}
+  .hero-grid .hero-tile:nth-child(odd):last-child{grid-column:1 / -1;}
+  .tile-ava{margin-bottom:2px;} .tile-pet{position:absolute;right:-12px;bottom:-4px;font-size:26px;}
+  .tile-nm{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:18px;}
+  .tile-lv,.tile-sub{font-size:11.5px;font-weight:800;color:var(--ink-soft);}
+  .tile-bar{width:80%;height:7px;border-radius:6px;background:#EEF2EA;overflow:hidden;margin-top:3px;} .tile-bar i{display:block;height:100%;background:var(--k);}
+  .tile-next{font-size:11px;font-weight:800;background:#FFF1D6;border-radius:10px;padding:3px 8px;margin-top:4px;}
+  .tile-mail,.tile-bday{position:absolute;top:6px;font-size:20px;} .tile-mail{right:8px;animation:misWiggle 2s infinite;} .tile-bday{left:8px;}
 </style>
 
 <div id="app-root">
@@ -690,7 +804,8 @@
     games:   {title:'Games',        icon:'🎲'},
     learn:   {title:'Learning',     icon:'📚'},
     ramadan: {title:'Ramadan',      icon:'🌙'},
-    character: {title:'Character',  icon:'🌟'}
+    character: {title:'Character',  icon:'🌟'},
+    routine: {title:'My Day',       icon:'⏰'}
   };
   var SECTION_ORDER = ['prayers','azkar','charity','habits','ramadan'];
 
@@ -711,13 +826,56 @@
   ];
 
   var REWARD_CATS = {
-    screen:   {label:'Screen Time',     icon:'📺'},
-    treat:    {label:'Treats & Toys',   icon:'🍭'},
-    activity: {label:'Family Activity', icon:'🎉'},
-    custom:   {label:'Special',         icon:'✨'},
-    big:      {label:'Big Rewards',     icon:'🏆'}
+    treat:    {label:'Treats & Snacks',     icon:'🍭'},
+    screen:   {label:'Screen & Games',      icon:'🎮'},
+    custom:   {label:'Privileges',          icon:'👑'},
+    activity: {label:'Family Time',         icon:'🎉'},
+    outdoor:  {label:'Outdoor & Sport',     icon:'⚽'},
+    trips:    {label:'Trips & Outings',     icon:'🚗'},
+    learning: {label:'Books & Learning',    icon:'📚'},
+    creative: {label:'Art & Making',        icon:'🎨'},
+    toys:     {label:'Toys & Gadgets',      icon:'🧸'},
+    giving:   {label:'Give & Share',        icon:'🤲'},
+    big:      {label:'Big Rewards',         icon:'🏆'}
   };
-  var REWARD_CAT_ORDER = ['screen','treat','activity','custom','big'];
+  var REWARD_CAT_ORDER = ['treat','screen','custom','activity','outdoor','trips','learning','creative','toys','giving','big'];
+  // v28: many more reward ideas (added once to every family; PlayStation stays the top reward)
+  var REWARD_PACK_V3 = [
+    {label:'Choose tonight’s snack', cost:15, category:'treat', icon:'🍿'},
+    {label:'Pancake or waffle breakfast', cost:40, category:'treat', icon:'🥞'},
+    {label:'Cake & hot chocolate date with a parent', cost:60, category:'treat', icon:'🍰'},
+    {label:'Choose the family video game night', cost:40, category:'screen', icon:'🕹️'},
+    {label:'2 hours gaming (weekend)', cost:120, category:'screen', icon:'🎮'},
+    {label:'Front seat for a week', cost:50, category:'custom', icon:'💺'},
+    {label:'Pick the music in the car', cost:15, category:'custom', icon:'🎵'},
+    {label:'No-chores day', cost:80, category:'custom', icon:'🛋️'},
+    {label:'Be the family’s “Chef’s helper” and pick the menu', cost:70, category:'custom', icon:'👨‍🍳'},
+    {label:'Board game night — you choose', cost:30, category:'activity', icon:'🎲'},
+    {label:'Indoor tent / fort night', cost:60, category:'activity', icon:'⛺'},
+    {label:'Baking session with a parent', cost:70, category:'activity', icon:'🧁'},
+    {label:'One-on-one day with a parent', cost:250, category:'activity', icon:'💚'},
+    {label:'Bike ride or scooter time at the park', cost:30, category:'outdoor', icon:'🚲'},
+    {label:'Football match with ABBA', cost:40, category:'outdoor', icon:'⚽'},
+    {label:'Swimming trip', cost:120, category:'outdoor', icon:'🏊'},
+    {label:'New football or sports gear', cost:300, category:'outdoor', icon:'👟'},
+    {label:'Beach day', cost:150, category:'trips', icon:'🏖️'},
+    {label:'Desert trip / dune ride', cost:500, category:'trips', icon:'🐪'},
+    {label:'Museum or science centre visit', cost:200, category:'trips', icon:'🏛️'},
+    {label:'Zoo or aquarium day', cost:350, category:'trips', icon:'🐠'},
+    {label:'Bookshop trip — choose 2 books', cost:200, category:'learning', icon:'📚'},
+    {label:'Science experiment kit', cost:250, category:'learning', icon:'🔬'},
+    {label:'Islamic story book', cost:120, category:'learning', icon:'📖'},
+    {label:'Colouring & sticker pack', cost:60, category:'creative', icon:'🖍️'},
+    {label:'Clay / slime making kit', cost:120, category:'creative', icon:'🧪'},
+    {label:'Build-your-own model kit', cost:300, category:'creative', icon:'✈️'},
+    {label:'Small surprise toy', cost:80, category:'toys', icon:'🎁'},
+    {label:'Remote control car', cost:600, category:'toys', icon:'🏎️'},
+    {label:'Kids’ headphones', cost:700, category:'toys', icon:'🎧'},
+    {label:'Choose where the family gives sadaqah (QAR 20)', cost:40, category:'giving', icon:'🤲'},
+    {label:'Buy a gift for a sibling', cost:100, category:'giving', icon:'💝'},
+    {label:'Treats for the masjid cleaners', cost:60, category:'giving', icon:'🕌'},
+    {label:'Kids’ smartwatch', cost:1500, category:'big', icon:'⌚'}
+  ];
 
   // Extra rewards added to existing families once (see migrateData)
   var REWARD_PACK_V2 = [
@@ -855,14 +1013,16 @@
       pinHash: pinHash('1234'),
       currency: 'QAR',
       people: [
-        // v27: a new family starts small — two parents and one kid; parents add more in Parent Mode → Members
         freshPerson('Dad', '🦉', 'berry', 'parent'),
         freshPerson('Mum', '🐨', 'teal', 'parent'),
-        freshPerson('Kid 1', '🦇', 'coral', 'kid')
+        freshPerson('Kid 1', '🦇', 'coral', 'kid'),
+        freshPerson('Kid 2', '🕷️', 'moss', 'kid'),
+        freshPerson('Kid 3', '🦸\u200d♀️', 'plum', 'kid')
       ],
       dailyItems: DEFAULT_DAILY_ITEMS.map(function(it){ return Object.assign({}, it); }),
-      rewards: DEFAULT_REWARDS.concat(REWARD_PACK_V2).map(function(r){ return Object.assign({}, r); }),
+      rewards: DEFAULT_REWARDS.concat(REWARD_PACK_V2).map(function(r){ return Object.assign({}, r); }).concat(REWARD_PACK_V3.map(function(r){ return Object.assign({id:uid('rw')}, r); })),
       rewardPackV2: true,
+      rewardPackV3: true,
       tallyV1: true,
       psTopV1: true,
       rateOneV1: true,
@@ -956,6 +1116,7 @@
       else it.days = it.days.filter(function(x){ return x>=0 && x<=6; });
       if(!Array.isArray(it.forKids) || !it.forKids.length) it.forKids = null;
       if(!it.kidPoints || typeof it.kidPoints !== 'object') it.kidPoints = {};
+      if(it.section==='routine' && !/^\d{1,2}:\d{2}$/.test(String(it.time||''))) it.time = '07:00';
     });
     if(typeof d.quranPtsPerPage !== 'number' || isNaN(d.quranPtsPerPage) || d.quranPtsPerPage < 0) d.quranPtsPerPage = 2;
     if(!d.gamePts || typeof d.gamePts !== 'object') d.gamePts = {};
@@ -978,6 +1139,11 @@
         d.rewards.push(copy);
       });
       d.rewardPackV2 = true;
+    }
+    if(!d.rewardPackV3){
+      var haveL3 = d.rewards.map(function(r){ return String(r.label||'').toLowerCase(); });
+      REWARD_PACK_V3.forEach(function(r){ if(haveL3.indexOf(r.label.toLowerCase())===-1) d.rewards.push(Object.assign({id:uid('rw')}, r)); });
+      d.rewardPackV3 = true;
     }
     d.rewards.forEach(function(r){
       if(!r.id) r.id = uid('rw');
@@ -1596,7 +1762,7 @@
   function visibleItemsFor(p){
     var dow = new Date().getDay();
     var rm = ramadanActive();
-    return state.data.dailyItems.filter(function(it){ return itemForPerson(it, p) && itemOnDay(it, dow) && (it.section!=='ramadan' || rm); });
+    return state.data.dailyItems.filter(function(it){ return itemForPerson(it, p) && itemOnDay(it, dow) && (it.section!=='ramadan' || rm) && (it.section!=='routine' || feat('timetable')); });
   }
   function pointsFor(it, p){
     return (p && it.kidPoints && typeof it.kidPoints[p.id] === 'number') ? it.kidPoints[p.id] : it.points;
@@ -1639,7 +1805,7 @@
     var h = p.hero || defaultHero();
     return '<div class="profile" style="--accent:'+ACCENTS[p.accent]+'">'+
       '<div class="prow">'+
-        '<div class="ava">'+heroSVG(p, full?76:60)+'<span class="lvl">Lv '+(li+1)+'</span></div>'+
+        '<div class="ava'+auraClass(p)+'">'+heroSVG(p, full?76:60)+'<span class="lvl">Lv '+(li+1)+'</span></div>'+
         '<div style="flex:1;min-width:0;">'+
           '<p class="pname disp">'+escapeHtml(p.name)+'</p>'+
           '<p class="hero-name">'+escapeHtml(h.title||'')+'</p>'+
@@ -1752,7 +1918,7 @@
           '<circle cx="31" cy="31" r="25" fill="none" stroke="'+ACCENTS[p.accent]+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+(C*pct).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 31 31)"/>'+
           '<text x="31" y="36" text-anchor="middle" font-family="Baloo 2" font-size="15" fill="#1F2E23">'+done+'/'+ringSet.length+'</text></svg>'+
         '<div><p class="quest-head">'+(core.length ? '⭐ Core quests' : 'Today’s Quests')+'</p><p class="quest-sub">'+(core.length ? done+' of '+core.length+' core done · all quests '+allDone+'/'+items.length+'<br>' : '')+(pend?pend+' waiting for a parent ⏳ · ':'')+'Tap a quest when you’ve done it — a parent approves it.</p></div>'+
-      '</div>';
+      '</div>' + renderMissionCards(p) + renderPetCard(p) + renderTimetableCard(p);
     SECTION_ORDER.forEach(function(key){
       var meta = SECTION_META[key];
       var list = items.filter(function(it){ return it.section===key; });
@@ -1766,7 +1932,8 @@
         }).join('')+'</div>';
     });
     if(!items.length) html += '<div class="empty-state"><span class="em">\uD83C\uDF34</span>No quests today \u2014 enjoy your day!</div>';
-    html += '<div style="height:12px;"></div>' + renderPerfectDayCard(p) + renderQuranCard(p);
+    html += '<div style="height:12px;"></div>' + renderPerfectDayCard(p) + renderVoiceKidButton() + renderQuranCard(p);
+    setTimeout(function(){ checkCelebrations(p); if(state.modal && state.modal.type==='celebrate') render(); }, 0);
     return html;
   }
 
@@ -1831,7 +1998,7 @@
       var meta = SECTION_META[c];
       return '<div class="chip">'+meta.icon+' '+meta.title+' <b>'+(p.lifetime[c]||0)+'</b></div>';
     }).join('');
-    return renderKidSwitch() + renderProfile(p, false)+
+    return renderKidSwitch() + renderProfile(p, false)+ renderHeroPowers(p)+
       '<div class="trail-wrap">'+
         '<div class="trail-banner"><b>'+fmtNum(N.p-life)+' growth pts</b> to reach '+N.i+' <b>'+N.n+'</b><br>Spending points in the Shop never moves you back 🌱</div>'+
         svg+
@@ -1857,7 +2024,7 @@
     if(g){
       var pct = Math.min(100, Math.round(spend/g.cost*100)), ready = spend >= g.cost;
       html += '<div class="card goal-card" style="margin-top:12px;--accent:'+ACCENTS[p.accent]+'">'+
-        '<div class="goal"><span class="gi">'+(REWARD_CATS[g.category]||REWARD_CATS.custom).icon+'</span><div class="gt">'+
+        '<div class="goal"><span class="gi">'+(g.icon||(REWARD_CATS[g.category]||REWARD_CATS.custom).icon)+'</span><div class="gt">'+
           '<p class="gn">Saving for: '+escapeHtml(g.label)+(top && g.id===top.id?' <span class="new" style="background:var(--sun)">TOP REWARD</span>':'')+'</p>'+
           '<p class="gs">'+fmtNum(spend)+' / '+fmtNum(g.cost)+' pts'+(ready?' — ready to redeem! 🎉':' — '+fmtNum(g.cost-spend)+' to go')+'</p>'+
           '<div class="bar"><i style="width:'+pct+'%;background:'+ACCENTS[p.accent]+'"></i></div></div></div>'+
@@ -1871,7 +2038,12 @@
     if(!rewards.length){
       html += '<div class="empty-state"><span class="em">🎁</span>No rewards yet.<br>Ask a parent to add some in Parent Mode!</div>';
     }
+    var shopCat = state.ui.shopCat || 'all';
+    var usedCats = REWARD_CAT_ORDER.filter(function(c){ return rewards.some(function(r){ return r.category===c; }); });
+    if(usedCats.length > 1) html += '<div class="shop-cats"><button class="seg-btn '+(shopCat==='all'?'active':'')+'" data-action="shop-cat" data-cat="all">All</button>'+
+      usedCats.map(function(c){ return '<button class="seg-btn '+(shopCat===c?'active':'')+'" data-action="shop-cat" data-cat="'+c+'">'+REWARD_CATS[c].icon+' '+REWARD_CATS[c].label+'</button>'; }).join('')+'</div>';
     REWARD_CAT_ORDER.forEach(function(c){
+      if(shopCat !== 'all' && shopCat !== c) return;
       var list = rewards.filter(function(r){ return r.category===c; }).sort(function(a,b){ return a.cost-b.cost; });
       if(!list.length) return;
       html += '<p class="section-title">'+REWARD_CATS[c].icon+' '+REWARD_CATS[c].label+'</p><div class="reward-grid">'+
@@ -1879,7 +2051,7 @@
           var cash = cashPriceFor(r), canPts = spend >= r.cost, canCash = p.savings >= cash, isTop = top && r.id===top.id;
           var need = (!canPts && !canCash) ? '<span class="reward-need">Need '+fmtNum(r.cost-spend)+' more pts</span>' : '';
           return '<div class="reward-card'+(isTop?' top':'')+'">'+(isTop?'<span class="top-tag">TOP</span>':'')+
-            '<div class="reward-icon">'+REWARD_CATS[r.category].icon+'</div>'+
+            '<div class="reward-icon">'+(r.icon||REWARD_CATS[r.category].icon)+'</div>'+
             '<div class="reward-label">'+escapeHtml(r.label)+'</div>'+
             '<div class="reward-cost disp">'+fmtNum(r.cost)+' pts <span style="color:var(--ink-soft);font-size:13px;">or</span> '+escapeHtml(cur)+' '+fmtMoney(cash)+'</div>'+
             '<div class="reward-pay-row">'+
@@ -4645,7 +4817,7 @@
     if(v.view==='read') return renderStoryReader(p, v);
     if(v.view==='quiz' || v.view==='review') return renderLearnQuiz(p, v);
     if(v.view==='game') return renderLearnGame(p, v);
-    return renderLearnHome(p, v);
+    return renderOwnContentLearn() + renderLearnHome(p, v);
   }
   function renderGemCard(p, compact){
     var g = weekGem(), L = p ? learnOf(p) : null;
@@ -5140,7 +5312,7 @@
   var LOCK = {on:false, timer:null, sent:false, msg:''};
   // the approved-device list lives next to the family data so it works with your existing rules too
   function accessRef(){ return db.collection('families').doc(FAMILY_ID + '__access'); }
-  function devicePending(){ return isOwner() && ACCESS.data && ACCESS.data.requests ? Object.keys(ACCESS.data.requests).length : 0; }
+  function devicePending(){ return (isOwner() && ACCESS.data && ACCESS.data.requests ? Object.keys(ACCESS.data.requests).length : 0) + (typeof OWNERQ !== 'undefined' ? OWNERQ.pending : 0); }
   function myUid(){ return auth && auth.currentUser ? auth.currentUser.uid : null; }
   function googleUser(){ return auth && auth.currentUser && !auth.currentUser.isAnonymous ? auth.currentUser : null; }
   function isOwner(){ return !!googleUser() && ACCESS.loaded && !ACCESS.err; }
@@ -5153,7 +5325,9 @@
       if(!s.exists){
         ACCESS.data = null;
         if(googleUser()){
-          accessRef().set({devices:{}, requests:{}, owner: googleUser().email || '', ownerEmails: [googleUser().email || ''], createdAt: Date.now()})
+          var base = {devices:{}, requests:{}, owner: googleUser().email || '', ownerEmails: [googleUser().email || ''], createdAt: Date.now()};
+          if(FAMILY_ID !== LEGACY_FAMILY_ID) base.status = 'pending';   // v27: the app owner approves new families
+          accessRef().set(base)
             .catch(function(e){ console.warn('could not create access list', e); });
         }
       } else {
@@ -5167,6 +5341,7 @@
           accessRef().update({createdAt: Date.now()}).catch(function(e){ console.warn('start date not added', e); });
         }
       }
+      if(isAppOwnerUser()) checkPendingFamilies();
       if(state.route.name==='parent' || LOCK.on) render();
     }, function(e){
       ACCESS.err = (e && e.code) || 'error'; ACCESS.data = null; ACCESS.loaded = true;
@@ -5188,15 +5363,16 @@
     return "rules_version = '2';\n"+
 "service cloud.firestore {\n"+
 "  match /databases/{database}/documents {\n"+
-"    // Barakah Garden v26 — many families, each one private\n"+
+"    // Barakah Garden v28 — many families, each one private,\n"+
+"    // and every new family is approved by the app owner\n"+
 "    function signedIn() { return request.auth != null; }\n"+
 "    function myEmail() { return request.auth.token.get('email', ''); }\n"+
 "    function verified() { return signedIn() && request.auth.token.get('email_verified', false) == true && myEmail() != ''; }\n"+
 "    function accPath(fid) { return /databases/$(database)/documents/families/$(fid + '__access'); }\n"+
 "    function hasAcc(fid) { return exists(accPath(fid)); }\n"+
 "    function acc(fid) { return get(accPath(fid)).data; }\n"+
-"    // the app owner: always a parent of the original family, and can READ\n"+
-"    // every family (for the App owner dashboard) but never change them\n"+
+"    // the app owner: always a parent of the original family, can READ every\n"+
+"    // family (dashboard), and approve, block or delete families\n"+
 "    function isAppOwner() { return verified() && myEmail() in "+owners+"; }\n"+
 "    function isFounder(fid) { return fid == '"+L+"' && isAppOwner(); }\n"+
 "    function isParent(fid) {\n"+
@@ -5204,27 +5380,70 @@
 "        && (myEmail() in acc(fid).get('ownerEmails', []) || myEmail() == acc(fid).get('owner', '')));\n"+
 "    }\n"+
 "    function isDevice(fid) { return signedIn() && hasAcc(fid) && request.auth.uid in acc(fid).get('devices', {}); }\n"+
-"    function isMember(fid) { return isParent(fid) || isDevice(fid); }\n"+
+"    // v27: a family can use the app only while the app owner allows it.\n"+
+"    // Families made before v27 have no status and count as approved.\n"+
+"    function isActive(fid) { return fid == '"+L+"' || acc(fid).get('status', 'approved') == 'approved'; }\n"+
+"    // v27: one-time invite links for new families (made by the app owner)\n"+
+"    function invPath(code) { return /databases/$(database)/documents/invites/$(code); }\n"+
+"    function validInvite(code, fid) {\n"+
+"      return code is string && code.matches('^[a-z0-9]{8,20}$') && exists(invPath(code))\n"+
+"        && get(invPath(code)).data.get('usedBy', null) == null\n"+
+"        && getAfter(invPath(code)).data.get('usedFamily', '') == fid\n"+
+"        && getAfter(invPath(code)).data.get('usedBy', '') == myEmail();\n"+
+"    }\n"+
+"    function isMember(fid) { return isFounder(fid) || ((isParent(fid) || isDevice(fid)) && isActive(fid)); }\n"+
 "    match /families/{docId} {\n"+
 "      allow read: if isAppOwner();\n"+
 "      function fid() { return docId.split('__')[0]; }\n"+
 "      function isAccessDoc() { return docId.matches('^fam_[a-z0-9]{8,20}__access$'); }\n"+
-"      // family data, weekly backups and live games: only that family\n"+
-"      allow read, write: if !isAccessDoc() && docId.matches('^fam_[a-z0-9]{8,20}(__.+)?$') && isMember(fid());\n"+
-"      // the family's parent + device list: that family's parents only\n"+
-"      allow read, update, delete: if isAccessDoc() && isParent(fid());\n"+
+"      function isFeaturesDoc() { return docId.matches('^fam_[a-z0-9]{8,20}__features$'); }\n"+
+"      // family data, weekly backups, photos and live games: only that family\n"+
+"      allow read, write: if !isAccessDoc() && !isFeaturesDoc() && docId.matches('^fam_[a-z0-9]{8,20}(__.+)?$') && isMember(fid());\n"+
+"      // v28: special features — the family can read them, only the app owner changes them\n"+
+"      allow read: if isFeaturesDoc() && isMember(fid());\n"+
+"      allow write: if isFeaturesDoc() && isAppOwner();\n"+
+"      // the family's parent + device list: that family's parents only.\n"+
+"      // Parents can't change their own family's approval status.\n"+
+"      allow read, delete: if isAccessDoc() && isParent(fid());\n"+
+"      allow update: if isAccessDoc() && isParent(fid())\n"+
+"        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['status', 'statusAt', 'statusBy']);\n"+
+"      // the app owner approves, blocks or unblocks a family (status only)\n"+
+"      allow update: if isAccessDoc() && isAppOwner()\n"+
+"        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'statusAt', 'statusBy'])\n"+
+"        && request.resource.data.status in ['approved', 'pending', 'blocked'];\n"+
+"      // the app owner can delete a family for good\n"+
+"      allow delete: if isAppOwner() && fid() != '"+L+"';\n"+
 "      // a parent signed in with Google starts a brand-new family\n"+
 "      allow create: if isAccessDoc() && verified()\n"+
 "        && request.resource.data.ownerEmails is list\n"+
 "        && request.resource.data.ownerEmails.size() <= 6\n"+
 "        && myEmail() in request.resource.data.ownerEmails\n"+
-"        && (fid() != '"+L+"' || isFounder(fid()));\n"+
+"        && (fid() != '"+L+"' || isFounder(fid()))\n"+
+"        && (isFounder(fid()) || (request.resource.data.get('status', '') == 'pending'\n"+
+"            && validInvite(request.resource.data.get('invite', ''), fid())));\n"+
 "      // a new device may only add its own join request\n"+
 "      allow update: if isAccessDoc() && signedIn()\n"+
+"        && resource.data.get('status', 'approved') == 'approved'\n"+
 "        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['requests'])\n"+
 "        && request.resource.data.requests.diff(resource.data.requests).affectedKeys().hasOnly([request.auth.uid])\n"+
 "        && request.resource.data.requests[request.auth.uid].name is string\n"+
 "        && request.resource.data.requests[request.auth.uid].name.size() <= 40;\n"+
+"    }\n"+
+"    // invite links: the app owner makes and deletes them; anyone holding a\n"+
+"    // link can check it; it can be used ONCE, before it expires, and only\n"+
+"    // together with creating a brand-new family\n"+
+"    match /invites/{code} {\n"+
+"      allow read, write: if isAppOwner();\n"+
+"      allow get: if signedIn();\n"+
+"      allow update: if verified()\n"+
+"        && resource.data.get('usedBy', null) == null\n"+
+"        && request.time.toMillis() < resource.data.expiresAt\n"+
+"        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedBy', 'usedAt', 'usedFamily'])\n"+
+"        && request.resource.data.usedBy == myEmail()\n"+
+"        && request.resource.data.usedFamily is string\n"+
+"        && request.resource.data.usedFamily.matches('^fam_[a-z0-9]{8,20}$')\n"+
+"        && !exists(/databases/$(database)/documents/families/$(request.resource.data.usedFamily + '__access'))\n"+
+"        && existsAfter(/databases/$(database)/documents/families/$(request.resource.data.usedFamily + '__access'));\n"+
 "    }\n"+
 "  }\n"+
 "}\n";
@@ -5251,13 +5470,31 @@
   function startFamily(fid){
     FAMILY_ID = fid; FAM.welcome = false;
     state.data = defaultData();
-    attachListener(); watchAccess();
+    attachListener(); watchAccess(); watchFeatures(); applyFounderClass();
   }
-  function showWelcome(){ FAM.welcome = true; render(); }
+  function showWelcome(){ FAM.welcome = true; checkInvite(); render(); }
+  /* ---- v27: one-time invite links for new families ---- */
+  var INV = {code:null, status:'none'};   // none | checking | ok | used | expired | invalid
+  var INVITE_DAYS = 7;
+  function inviteUrl(code){ return location.origin + location.pathname + '?invite=' + code; }
+  function checkInvite(){
+    INV.code = lsGet('bg_invite');
+    if(!INV.code){ INV.status = 'none'; return; }
+    if(INV.status === 'checking') return;
+    INV.status = 'checking';
+    db.collection('invites').doc(INV.code).get().then(function(s){
+      if(!s.exists) INV.status = 'invalid';
+      else { var d = s.data() || {}; INV.status = d.usedBy ? 'used' : (Number(d.expiresAt||0) < Date.now() ? 'expired' : 'ok'); }
+      render();
+    }).catch(function(){ INV.status = 'invalid'; render(); });
+  }
   function chooseFamily(){
     var urlCode = null;
     try{ urlCode = new URLSearchParams(location.search).get('family'); }catch(e){}
-    if(urlCode){ try{ history.replaceState(null, '', location.pathname + location.hash); }catch(e){} }
+    var urlInvite = null;
+    try{ urlInvite = new URLSearchParams(location.search).get('invite'); }catch(e){}
+    if(urlInvite){ urlInvite = String(urlInvite).trim().toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,20); if(urlInvite.length >= 8) lsSet('bg_invite', urlInvite); }
+    if(urlCode || urlInvite){ try{ history.replaceState(null, '', location.pathname + location.hash); }catch(e){} }
     var fromUrl = urlCode ? famIdFromCode(urlCode) : null;
     var saved = lsGet('bg_family');
     if(fromUrl && fromUrl !== saved){
@@ -5283,11 +5520,20 @@
       '<input class="text-input" id="famCodeInput" type="text" maxlength="14" autocapitalize="characters" autocomplete="off" placeholder="e.g. AB3CD-EF4GH">'+
       '<button class="btn-primary" data-action="fam-join">➡️ Join family</button></div>';
     h += '<div class="card"><p class="field-label">✨ Start a new family</p>';
-    if(!g){
-      h += '<p style="font-size:13px;color:var(--ink-soft);margin-bottom:8px;">A parent signs in with Google to create the family. That Google account becomes the family’s parent account: it approves your family’s phones, and your garden stays private to you.</p>'+
+    if(INV.status === 'none' || INV.status === 'invalid'){
+      h += '<p style="font-size:13px;color:var(--ink-soft);">Barakah Garden is invite-only. To start a new family you need a personal invite link from the app owner.'+
+        (INV.status === 'invalid' ? ' <b>This invite link is not valid.</b>' : '')+'</p>';
+    } else if(INV.status === 'checking'){
+      h += '<p style="font-size:13px;color:var(--ink-soft);">⏳ Checking your invite link…</p>';
+    } else if(INV.status === 'used'){
+      h += '<p style="font-size:13.5px;">🔒 This invite link has already been used by another family, so it no longer works. Ask the app owner for a new one.</p>';
+    } else if(INV.status === 'expired'){
+      h += '<p style="font-size:13.5px;">⌛ This invite link has expired. Ask the app owner for a new one.</p>';
+    } else if(!g){
+      h += '<p style="font-size:13px;color:var(--ink-soft);margin-bottom:8px;">🎟️ Your invite link is ready. It works once, for one family. A parent signs in with Google to create the family. That Google account becomes the family’s parent account: it approves your family’s phones, and your garden stays private to you.</p>'+
         '<button class="btn-primary" data-action="dev-google">🔑 Parent: sign in with Google</button>';
     } else {
-      h += '<p style="font-size:13.5px;margin-bottom:8px;">Signed in as <b>'+escapeHtml(g.email||'Google account')+'</b>.</p>'+
+      h += '<p style="font-size:13.5px;margin-bottom:8px;">🎟️ Invite ready. Signed in as <b>'+escapeHtml(g.email||'Google account')+'</b>.</p>'+
         '<button class="btn-primary" data-action="fam-create"'+(FAM.busy?' disabled':'')+'>'+(FAM.busy?'⏳ Creating…':'🌱 Create my family')+'</button>'+
         '<button class="btn-secondary" style="width:100%;margin-top:8px;" data-action="dev-signout">Use a different Google account</button>';
     }
@@ -5301,8 +5547,10 @@
       '<p style="font-size:13px;color:var(--ink-soft);">Family code</p>'+
       '<div class="disp" style="font-size:26px;letter-spacing:2px;margin:2px 0 8px;">'+escapeHtml(familyCode(FAMILY_ID))+'</div>';
     if(owner){
-      h += '<p style="font-size:13px;color:var(--ink-soft);margin-bottom:8px;">To add a new phone or tablet, send it this invite link (or type the code on the welcome screen). You then approve the device below. Only share it with your own family.</p>'+
+      // v27: only the app owner gets share buttons; other families add phones by typing their code
+      if(isAppOwnerUser()) h += '<p style="font-size:13px;color:var(--ink-soft);margin-bottom:8px;">To add a new phone or tablet, send it this invite link (or type the code on the welcome screen). You then approve the device below. Only share it with your own family.</p>'+
         '<button class="btn-primary" data-action="fam-share">📤 Share invite link</button>';
+      else h += '<p style="font-size:13px;color:var(--ink-soft);margin-bottom:8px;">To add a new phone or tablet: open Barakah Garden on it, tap “Join family” and type this family code. You then approve the device below. Only give the code to your own family.</p>';
       var d = ACCESS.data || {}, list = Array.isArray(d.ownerEmails) ? d.ownerEmails.slice() : (d.owner ? [d.owner] : []);
       var me = (googleUser() && googleUser().email) || '';
       h += '<p class="field-label" style="margin-top:14px;">👤 Parent accounts ('+list.length+')</p>'+
@@ -5360,9 +5608,9 @@
           '<button class="btn-secondary" style="padding:7px 10px;font-size:12.5px;color:var(--coral);" data-action="dev-remove" data-uid="'+escapeHtml(id)+'">Remove</button></div>'; }).join('')
         : '<p style="font-size:13px;color:var(--ink-soft);">None yet.</p>')+
       '<p class="quest-sub" style="margin-top:6px;">Lost a phone? Remove it here and it can no longer open the family data.</p></div>';
-    if(isAppOwnerUser()) html += renderAdminCard();
-    if(isAppOwnerUser()) html += '<div class="card"><p class="field-label">🛡️ Security rules for Firebase (v26 — many families)</p>'+
-      '<p style="font-size:13px;color:var(--ink-soft);margin-bottom:8px;">Copy these rules into Firebase console → Firestore Database → Rules → Publish. Each family can then only open its own garden, and new families can be started from the welcome screen. Your Google account always stays a parent of your family.</p>'+
+    if(isAppOwnerUser()) html += renderFeatureAdmin() + renderInviteCard() + renderAdminCard();
+    if(isAppOwnerUser()) html += '<div class="card"><p class="field-label">🛡️ Security rules for Firebase (v28 — invites, approvals & specials)</p>'+
+      '<p style="font-size:13px;color:var(--ink-soft);margin-bottom:8px;">Copy these rules into Firebase console → Firestore Database → Rules → Publish. Each family can then only open its own garden. New families need a one-time invite link from you, and then wait for your approval. Your Google account always stays a parent of your family.</p>'+
       '<textarea class="text-input" id="rulesText" readonly style="height:170px;font-family:monospace;font-size:11px;white-space:pre;">'+escapeHtml(securityRules(googleUser().email))+'</textarea>'+
       '<button class="btn-primary" data-action="dev-copy-rules">📋 Copy rules</button></div>';
     return html;
@@ -5372,10 +5620,25 @@
       '<div class="join-head"><div class="join-lock">🔐</div><h1 class="disp">Barakah Garden</h1>'+
       '<p>This family app is private. A parent needs to approve this device once.</p></div>'+
       '<p style="text-align:center;font-size:13px;color:var(--ink-soft);margin:-6px 0 12px;">Family code <b>'+escapeHtml(familyCode(FAMILY_ID))+'</b></p>'+
-      renderDeviceRequestCard() + renderGoogleCard() +
+      renderFamilyStatusCard() +
+      (familyStatus()==='approved' ? renderDeviceRequestCard() : '') + renderGoogleCard() +
       '<button class="btn-secondary" style="width:100%;margin-bottom:12px;" data-action="fam-leave">↩️ Use a different family code</button>'+
       (LOCK.msg ? '<div class="note-box">'+escapeHtml(LOCK.msg)+'</div>' : '')+
       '</div>' + renderToast();
+  }
+  /* ---- v27: the app owner approves each new family ---- */
+  function familyStatus(){
+    if(FAMILY_ID === LEGACY_FAMILY_ID) return 'approved';
+    var d = ACCESS.data; return d && d.status ? d.status : 'approved';
+  }
+  function renderFamilyStatusCard(){
+    var st = familyStatus();
+    if(st === 'pending') return '<div class="card"><p class="field-label">⏳ Waiting for approval</p>'+
+      '<p style="font-size:13.5px;">Your family has been created. Barakah Garden is invite-only for now, so the app owner approves each new family.</p>'+
+      '<p style="font-size:13px;color:var(--ink-soft);margin-top:6px;">This page opens by itself once you are approved. You can close the app and come back later.</p></div>';
+    if(st === 'blocked') return '<div class="card"><p class="field-label">⛔ Family not active</p>'+
+      '<p style="font-size:13.5px;">The app owner has paused this family’s access. Nothing has been deleted. Please contact the person who invited you to Barakah Garden.</p></div>';
+    return '';
   }
   function lockOut(){
     if(LOCK.on) return;
@@ -5398,7 +5661,7 @@
       showToast('Request sent — ask a parent to approve it ⏳'); render();
     }).catch(function(e){
       console.warn(e);
-      LOCK.msg = (e && (e.code==='not-found' || e.code==='permission-denied')) ? 'No family was found with code '+familyCode(FAMILY_ID)+'. Check the code with a parent, then tap “Use a different family code”.' : 'Could not send the request. Check the internet connection and try again.';
+      LOCK.msg = (e && (e.code==='not-found' || e.code==='permission-denied')) ? 'Could not join family '+familyCode(FAMILY_ID)+'. Check the code with a parent (tap “Use a different family code” to fix it). The family may also be waiting for the app owner’s approval.' : 'Could not send the request. Check the internet connection and try again.';
       showToast('Request not sent','error'); render();
     });
   };
@@ -5448,7 +5711,8 @@
       qs.forEach(function(s){ if(/__access$/.test(s.id)) accs[s.id.replace(/__access$/,'')] = s.data() || {}; });
       return Promise.all(Object.keys(accs).map(function(fid){
         return db.collection('families').doc(fid).get().then(function(ds){
-          var a = accs[fid], row = {fid:fid, parents:[], devices:0, requests:0, kids:0, adults:0, created:tsMs(a.createdAt), active:0};
+          var a = accs[fid], row = {fid:fid, parents:[], devices:0, requests:0, kids:0, adults:0, created:tsMs(a.createdAt), active:0,
+            status: fid === LEGACY_FAMILY_ID ? 'approved' : (a.status || 'approved')};
           row.parents = Array.isArray(a.ownerEmails) ? a.ownerEmails.slice() : (a.owner ? [a.owner] : []);
           row.devices = Object.keys(a.devices||{}).length; row.requests = Object.keys(a.requests||{}).length;
           if(ds.exists){
@@ -5456,20 +5720,23 @@
             try{ (JSON.parse(d.json||'{}').people||[]).forEach(function(p){ if(p.role==='kid') row.kids++; else row.adults++; }); }catch(e){}
           }
           return row;
-        }).catch(function(){ return {fid:fid, parents:[], devices:0, requests:0, kids:0, adults:0, created:0, active:0, err:true}; });
+        }).catch(function(){ var a = accs[fid]||{}; return {fid:fid, parents:Array.isArray(a.ownerEmails)?a.ownerEmails.slice():[], devices:0, requests:0, kids:0, adults:0, created:tsMs(a.createdAt), active:0, status:a.status||'approved', err:true}; });
       }));
     }).then(function(rows){
       rows.sort(function(x,y){ return y.active - x.active; });
-      ADMIN.rows = rows; ADMIN.at = Date.now(); ADMIN.loading = false; render();
+      ADMIN.rows = rows; ADMIN.at = Date.now(); ADMIN.loading = false;
+      OWNERQ.pending = rows.filter(function(r){ return r.status === 'pending'; }).length;
+      render();
     }).catch(function(e){
       console.warn(e); ADMIN.loading = false;
-      ADMIN.err = (e && e.code==='permission-denied') ? 'Firebase blocked this. Publish the v26 rules below first, then tap Load again.' : 'Could not load the numbers. Check the internet connection.';
+      ADMIN.err = (e && e.code==='permission-denied') ? 'Firebase blocked this. Publish the v28 rules below first, then tap Load again.' : 'Could not load the numbers. Check the internet connection.';
       render();
     });
   }
   function renderAdminCard(){
     var h = '<div class="card"><p class="field-label">📊 App owner dashboard</p>'+
-      '<p style="font-size:13px;color:var(--ink-soft);margin-bottom:8px;">Only your Google account sees this. It shows numbers for every family using the app — no kids’ names or activity.</p>';
+      '<p style="font-size:13px;color:var(--ink-soft);margin-bottom:8px;">Only your Google account sees this. New families wait here for your approval. You can also block or delete any family. It shows numbers only — no kids’ names or activity.</p>';
+    if(!ADMIN.rows && !ADMIN.loading && !ADMIN.err) setTimeout(function(){ if(!ADMIN.rows && !ADMIN.loading) loadAdminStats(); }, 0);
     if(ADMIN.rows){
       var R = ADMIN.rows, emails = {}, devs = 0, kids = 0, wk = 0, now = Date.now();
       R.forEach(function(r){ r.parents.forEach(function(e){ emails[String(e).toLowerCase()] = 1; }); devs += r.devices; kids += r.kids; if(r.active && now - r.active < 7*864e5) wk++; });
@@ -5477,14 +5744,28 @@
       h += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">'+
         tile(R.length,'Families')+tile(Object.keys(emails).length,'Parent Google accounts')+tile(wk,'Active this week')+
         tile(kids,'Kids')+tile(devs,'Approved devices')+'</div>';
-      h += R.map(function(r){
-        var mine = r.fid === FAMILY_ID;
+      var pend = R.filter(function(r){ return r.status === 'pending'; });
+      var rowHtml = function(r){
+        var mine = r.fid === FAMILY_ID, legacy = r.fid === LEGACY_FAMILY_ID;
+        var badge = r.status==='pending' ? ' <span class="new" style="background:var(--sun);">WAITING</span>' : r.status==='blocked' ? ' <span class="new" style="background:var(--coral);">BLOCKED</span>' : '';
+        var btn = function(act, label, color){ return '<button class="btn-secondary" style="padding:6px 10px;font-size:12.5px;'+(color?'color:'+color+';':'')+'" data-action="'+act+'" data-fid="'+escapeHtml(r.fid)+'">'+label+'</button>'; };
+        var acts = '';
+        acts += btn('feat-open','🧪 Features','');
+        if(!legacy){
+          if(r.status==='pending') acts += btn('admin-approve','✅ Approve','var(--moss)') + btn('admin-block','✕ Decline','var(--coral)');
+          else if(r.status==='blocked') acts += btn('admin-approve','↩️ Unblock','var(--moss)') + btn('admin-delete','🗑️ Delete','var(--coral)');
+          else acts += btn('admin-block','⛔ Block','var(--coral)') + btn('admin-delete','🗑️ Delete','var(--coral)');
+        }
         return '<div class="list-row" style="align-items:flex-start;"><div style="font-size:20px;">'+(mine?'🏡':'🌱')+'</div><div class="grow">'+
-          '<div class="name">'+escapeHtml(familyCode(r.fid).slice(0,5))+'-•••••'+(mine?' <span class="new">YOURS</span>':'')+'</div>'+
+          '<div class="name">'+escapeHtml(familyCode(r.fid).slice(0,5))+'-•••••'+(mine?' <span class="new">YOURS</span>':'')+badge+'</div>'+
           '<div class="sub">'+escapeHtml(r.parents.join(', ') || 'no parent email')+'</div>'+
           '<div class="sub">👧 '+r.kids+' kids · 📱 '+r.devices+' devices'+(r.requests?' · ⏳ '+r.requests+' waiting':'')+
-          ' · last active '+(r.active ? timeAgo(r.active) : 'never')+(r.created ? ' · started '+new Date(r.created).toLocaleDateString() : '')+'</div></div></div>';
-      }).join('');
+          ' · last active '+(r.active ? timeAgo(r.active) : 'never')+(r.created ? ' · started '+new Date(r.created).toLocaleDateString() : '')+'</div>'+
+          (acts ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">'+acts+'</div>' : '')+'</div></div>';
+      };
+      if(pend.length) h += '<p class="field-label" style="margin-top:4px;">⏳ Waiting for your approval ('+pend.length+')</p>'+pend.map(rowHtml).join('')+
+        '<p class="quest-sub" style="margin:4px 0 10px;">Approve only families you know. Check the parent’s Gmail address.</p>';
+      h += '<p class="field-label" style="margin-top:4px;">🌱 All families</p>' + R.filter(function(r){ return r.status !== 'pending'; }).map(rowHtml).join('');
       h += '<p class="quest-sub" style="margin-top:6px;">Updated '+timeAgo(ADMIN.at)+'. Families started before v25 may not appear until a parent opens Devices once.</p>';
     }
     if(ADMIN.err) h += '<div class="note-box" style="margin-top:8px;">'+escapeHtml(ADMIN.err)+'</div>';
@@ -5492,6 +5773,109 @@
     return h;
   }
   learnActions['admin-load'] = function(){ if(!ADMIN.loading && isAppOwnerUser()) loadAdminStats(); };
+
+  /* ---- v27: owner makes one-time invite links ---- */
+  var INVITES = {rows:null, loading:false, err:''};
+  function loadInvites(){
+    if(!isAppOwnerUser() || INVITES.loading) return;
+    INVITES.loading = true; INVITES.err = '';
+    db.collection('invites').orderBy('createdAt', 'desc').limit(40).get().then(function(qs){
+      var rows = []; qs.forEach(function(s){ rows.push(Object.assign({code:s.id}, s.data() || {})); });
+      INVITES.rows = rows; INVITES.loading = false; render();
+    }).catch(function(e){
+      console.warn(e); INVITES.loading = false;
+      INVITES.err = (e && e.code==='permission-denied') ? 'Firebase blocked this. Publish the v28 rules below first.' : 'Could not load invites.';
+      render();
+    });
+  }
+  function renderInviteCard(){
+    if(!INVITES.rows && !INVITES.loading && !INVITES.err) setTimeout(loadInvites, 0);
+    var now = Date.now();
+    var h = '<div class="card"><p class="field-label">🎟️ Invite a new family</p>'+
+      '<p style="font-size:13px;color:var(--ink-soft);margin-bottom:8px;">Each link works <b>once</b>, for one family, and expires after '+INVITE_DAYS+' days. Once a family uses it, nobody else can. Without a link, nobody can start a new family.</p>'+
+      '<button class="btn-primary" data-action="inv-create">➕ Create invite link</button>';
+    if(INVITES.rows && INVITES.rows.length){
+      h += INVITES.rows.map(function(r){
+        var st = r.usedBy ? 'used' : (Number(r.expiresAt||0) < now ? 'expired' : 'open');
+        var label = st==='used' ? '✅ Used by '+escapeHtml(r.usedBy)+(r.usedAt?' · '+timeAgo(r.usedAt):'')
+          : st==='expired' ? '⌛ Expired' : '🟢 Not used yet · expires in '+Math.max(1, Math.ceil((r.expiresAt-now)/864e5))+' day(s)';
+        var btn = function(act, txt, color){ return '<button class="btn-secondary" style="padding:6px 10px;font-size:12.5px;'+(color?'color:'+color+';':'')+'" data-action="'+act+'" data-code="'+escapeHtml(r.code)+'">'+txt+'</button>'; };
+        return '<div class="list-row" style="align-items:flex-start;"><div style="font-size:20px;">🎟️</div><div class="grow">'+
+          '<div class="name">'+escapeHtml(r.note || 'Invite')+'</div><div class="sub">'+label+'</div>'+
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">'+
+            (st==='open' ? btn('inv-share','📤 Share link','') : '')+
+            btn('inv-delete', st==='open' ? '✕ Cancel' : '🗑️ Remove', 'var(--coral)')+
+          '</div></div></div>';
+      }).join('');
+    } else if(INVITES.rows) h += '<p style="font-size:13px;color:var(--ink-soft);margin-top:8px;">No invites yet.</p>';
+    if(INVITES.loading) h += '<p style="font-size:13px;color:var(--ink-soft);margin-top:8px;">⏳ Loading…</p>';
+    if(INVITES.err) h += '<div class="note-box" style="margin-top:8px;">'+escapeHtml(INVITES.err)+'</div>';
+    return h + '</div>';
+  }
+  function shareInvite(code, note){
+    var link = inviteUrl(code), text = 'Assalamu alaikum! Here is your invite to start your family on Barakah Garden 🌱 It works once, for your family only.';
+    if(navigator.share){ navigator.share({title:'Barakah Garden invite', text:text, url:link}).catch(function(){}); return; }
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(function(){ showToast('Invite link copied 📋'); }, function(){ window.prompt('Copy this invite link:', link); });
+    else window.prompt('Copy this invite link:', link);
+  }
+  learnActions['inv-create'] = function(){
+    if(!isAppOwnerUser()) return;
+    var note = window.prompt('Who is this invite for? (only you see this, e.g. “Ahmed’s family”)', '');
+    if(note === null) return;
+    var s = '', a = new Uint32Array(12);
+    try{ window.crypto.getRandomValues(a); }catch(e){ for(var j=0;j<12;j++) a[j] = Math.floor(Math.random()*1e9); }
+    for(var i=0;i<12;i++) s += CODE_CHARS[a[i] % CODE_CHARS.length];
+    var now = Date.now();
+    db.collection('invites').doc(s).set({note: String(note).trim().slice(0,40), createdAt: now, expiresAt: now + INVITE_DAYS*864e5,
+      createdBy: googleUser().email || '', usedBy: null, usedAt: null, usedFamily: null})
+      .then(function(){ showToast('Invite created 🎟️'); INVITES.rows = null; loadInvites(); shareInvite(s); })
+      .catch(function(e){ console.warn(e); showToast(e && e.code==='permission-denied' ? 'Blocked by Firebase — publish the v28 rules first' : 'Could not create the invite','error'); });
+  };
+  learnActions['inv-share'] = function(el){ if(el.dataset.code) shareInvite(el.dataset.code); };
+  learnActions['inv-delete'] = function(el){
+    var code = el.dataset.code; if(!code || !isAppOwnerUser()) return;
+    if(!window.confirm('Remove this invite? If it was not used yet, the link stops working.')) return;
+    db.collection('invites').doc(code).delete().then(function(){ showToast('Invite removed'); INVITES.rows = null; loadInvites(); })
+      .catch(function(){ showToast('Could not remove','error'); });
+  };
+
+  /* ---- v27: owner approves, blocks and deletes families ---- */
+  var OWNERQ = {pending:0, checked:false};
+  function checkPendingFamilies(){
+    if(OWNERQ.checked || !isAppOwnerUser() || !db) return;
+    OWNERQ.checked = true;
+    db.collection('families').where('status', '==', 'pending').get().then(function(qs){
+      var n = 0; qs.forEach(function(s){ if(/__access$/.test(s.id)) n++; });
+      OWNERQ.pending = n; if(n) render();
+    }).catch(function(e){ console.warn('pending families not checked', e); });
+  }
+  function setFamilyStatus(fid, status, msg){
+    if(!isAppOwnerUser() || !fid || fid === LEGACY_FAMILY_ID) return;
+    db.collection('families').doc(fid + '__access').update({status: status, statusAt: Date.now(), statusBy: googleUser().email || ''})
+      .then(function(){ showToast(msg); loadAdminStats(); })
+      .catch(function(e){ console.warn(e); showToast(e && e.code==='permission-denied' ? 'Blocked by Firebase — publish the v28 rules first' : 'Could not change the family','error'); });
+  }
+  learnActions['admin-approve'] = function(el){ setFamilyStatus(el.dataset.fid, 'approved', 'Family approved ✅ They can use the app now'); };
+  learnActions['admin-block'] = function(el){
+    if(!window.confirm('Block this family?\n\nTheir phones stop opening the app straight away. Nothing is deleted, and you can unblock them later.')) return;
+    setFamilyStatus(el.dataset.fid, 'blocked', 'Family blocked ⛔');
+  };
+  learnActions['admin-delete'] = function(el){
+    var fid = el.dataset.fid; if(!isAppOwnerUser() || !fid || fid === LEGACY_FAMILY_ID) return;
+    var code = familyCode(fid);
+    var typed = window.prompt('Delete this family for good?\n\nAll their data, backups and devices are erased. This cannot be undone.\n\nTo confirm, type the first 5 letters of their code: '+code.slice(0,5));
+    if(typed === null) return;
+    if(String(typed).trim().toUpperCase() !== code.slice(0,5)){ showToast('Code did not match — nothing deleted','error'); return; }
+    var FP = firebase.firestore.FieldPath.documentId();
+    db.collection('families').where(FP, '>=', fid).where(FP, '<', fid + '_\uf8ff').get().then(function(qs){
+      var dels = [];
+      qs.forEach(function(s){ if(s.id === fid || s.id.indexOf(fid + '__') === 0) dels.push(s); });
+      // data first, the access doc last (so a half-finished delete can be retried)
+      dels.sort(function(a, b){ return (/__access$/.test(a.id)?1:0) - (/__access$/.test(b.id)?1:0); });
+      return dels.reduce(function(p, d){ return p.then(function(){ return d.ref.delete(); }); }, Promise.resolve());
+    }).then(function(){ showToast('Family deleted 🗑️'); loadAdminStats(); })
+      .catch(function(e){ console.warn(e); showToast(e && e.code==='permission-denied' ? 'Blocked by Firebase — publish the v28 rules first' : 'Could not delete everything — try again','error'); });
+  };
 
   learnActions['fam-join'] = function(){
     var inp = document.getElementById('famCodeInput'), fid = famIdFromCode(inp ? inp.value : '');
@@ -5501,24 +5885,32 @@
   learnActions['fam-create'] = function(){
     var g = googleUser(); if(!g || FAM.busy) return;
     if(!g.email){ FAM.msg = 'This Google account has no email address — try another account.'; render(); return; }
+    if(!INV.code || INV.status !== 'ok'){ FAM.msg = 'You need a valid invite link from the app owner to start a new family.'; render(); return; }
     FAM.busy = true; FAM.msg = ''; render();
-    var fid = 'fam_' + newFamilyCode();
-    db.collection('families').doc(fid + '__access')
-      .set({owner: g.email, ownerEmails: [g.email], devices: {}, requests: {}, createdAt: Date.now()})
+    var fid = 'fam_' + newFamilyCode(), inv = INV.code;
+    // the family and the used-up invite are saved together: both happen or neither does
+    var batch = db.batch();
+    batch.set(db.collection('families').doc(fid + '__access'),
+      {owner: g.email, ownerEmails: [g.email], devices: {}, requests: {}, createdAt: Date.now(), status: 'pending', invite: inv});
+    batch.update(db.collection('invites').doc(inv), {usedBy: g.email, usedAt: Date.now(), usedFamily: fid});
+    batch.commit()
       .then(function(){
-        FAM.busy = false; lsSet('bg_family', fid); try{ localStorage.removeItem('bg_skip_legacy'); }catch(e){}
+        FAM.busy = false; lsSet('bg_family', fid);
+        try{ localStorage.removeItem('bg_skip_legacy'); localStorage.removeItem('bg_invite'); }catch(e){}
         startFamily(fid);
-        showToast('Your family garden is ready 🌱 Open Parent Mode (PIN 1234) → Members to rename and add family');
+        showToast('Family created 🌱 It opens once the app owner approves it');
       })
       .catch(function(e){
         console.warn(e); FAM.busy = false;
-        FAM.msg = (e && e.code==='permission-denied')
-          ? 'New families can’t be created yet: the app owner needs to publish the v25 security rules (Parent Mode → 🔐 Devices).'
-          : 'Could not create the family. Check the internet connection and try again.';
+        if(e && e.code === 'permission-denied'){
+          FAM.msg = 'This invite could not be used — it may have just been used, or expired. Ask the app owner for a new link.';
+          INV.status = 'idle'; checkInvite();
+        } else FAM.msg = 'Could not create the family. Check the internet connection and try again.';
         render();
       });
   };
   learnActions['fam-share'] = function(){
+    if(!isAppOwnerUser()) return;
     var link = inviteLink(), text = 'Join our family on Barakah Garden 🌱 Family code: '+familyCode(FAMILY_ID);
     if(navigator.share){ navigator.share({title:'Barakah Garden', text:text, url:link}).catch(function(){}); return; }
     var done = function(){ showToast('Invite link copied 📋'); };
@@ -5556,7 +5948,7 @@
   function isCore(it){ return !!(it && it.core); }
   function coreItemsFor(p){ return visibleItemsFor(p).filter(isCore); }
   // Perfect Day counts the core quests; if a family marks none, every quest counts (old behaviour).
-  function perfectItemsFor(p){ var c = coreItemsFor(p); return c.length ? c : visibleItemsFor(p); }
+  function perfectItemsFor(p){ var c = coreItemsFor(p); return c.length ? c : visibleItemsFor(p).filter(function(it){ return it.section!=='routine'; }); }
 
   /* ---- 2. prayer times (computed on the phone, no internet needed) ---- */
   var PT_CITIES = [
@@ -5941,6 +6333,657 @@
     });
   }
 
+  /* ================= v28: Family specials (app owner switches them on per family) =================
+     Your original family gets everything by default. Any other family only
+     gets a feature when the app owner switches it on in the App owner
+     dashboard (Parent Mode → 🔐 Devices). The switches live in
+     families/<id>__features, which only the app owner can change. */
+  var FEATURE_LIST = [
+    {k:'founderLook', ic:'🌟', n:'Founding Family layout', d:'Special home screen, gold look and badge'},
+    {k:'timetable',   ic:'⏰', n:'Daily timetable', d:'Wake-up to bedtime routine with on-time points'},
+    {k:'pet',         ic:'🐣', n:'Garden pets', d:'Each kid raises a pet that grows with good deeds'},
+    {k:'mission',     ic:'💌', n:'Secret missions', d:'Surprise quests from a parent with a bonus'},
+    {k:'birthday',    ic:'🎂', n:'Birthday & milestone surprises', d:'Celebrations, badges and messages'},
+    {k:'heroLevels',  ic:'🦸', n:'Hero powers', d:'Hero glows, auras and capes unlock as kids level up'},
+    {k:'voice',       ic:'🎙️', n:'Voice cheers', d:'Recorded messages from parents'},
+    {k:'memories',    ic:'📸', n:'Family memory book', d:'Photo timeline of big moments'},
+    {k:'ownContent',  ic:'📜', n:'Our own Islamic content', d:'Duas, ayat and stories added by parents'}
+  ];
+  var FEATS = {flags:null, loaded:false, unsub:null};
+  function featRef(fid){ return db.collection('families').doc((fid||FAMILY_ID) + '__features'); }
+  function feat(k){
+    if(FEATS.flags && typeof FEATS.flags[k] === 'boolean') return FEATS.flags[k];
+    return FAMILY_ID === LEGACY_FAMILY_ID;   // the founding family has everything unless switched off
+  }
+  function anySpecial(){ return FEATURE_LIST.some(function(f){ return feat(f.k); }); }
+  function watchFeatures(){
+    if(FEATS.unsub || !db || !FAMILY_ID) return;
+    FEATS.unsub = featRef().onSnapshot(function(s){
+      FEATS.flags = s.exists ? ((s.data()||{}).flags || {}) : null; FEATS.loaded = true;
+      applyFounderClass(); if(state.data) render();
+    }, function(e){ FEATS.loaded = true; FEATS.unsub = null; console.warn('features not loaded', e); });
+  }
+  function applyFounderLook(on){
+    try{
+      document.body.classList.toggle('founder', on);
+      var m = document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', on ? '#14532D' : '#3F7D58');
+      try{ localStorage.setItem('bg_founder', on ? '1' : '0'); }catch(e){}
+    }catch(e){}
+  }
+  function applyFounderClass(){ applyFounderLook(feat('founderLook')); }
+
+  /* ---- owner: switch features per family ---- */
+  var FEATADMIN = {fid:null, flags:null, loading:false};
+  function featureDefaultsFor(fid){ var o = {}; FEATURE_LIST.forEach(function(f){ o[f.k] = fid === LEGACY_FAMILY_ID; }); return o; }
+  function renderFeatureAdmin(){
+    if(!FEATADMIN.fid) return '';
+    var fl = FEATADMIN.flags || featureDefaultsFor(FEATADMIN.fid);
+    return '<div class="card" style="border:2px solid var(--sun);"><p class="field-label">🧪 Beta Lab — features for '+escapeHtml(familyCode(FEATADMIN.fid).slice(0,5))+'-•••••'+(FEATADMIN.fid===LEGACY_FAMILY_ID?' (your family)':'')+'</p>'+
+      (FEATADMIN.loading ? '<p style="font-size:13px;color:var(--ink-soft);">⏳ Loading…</p>' :
+      FEATURE_LIST.map(function(f){ var on = !!fl[f.k];
+        return '<div class="list-row"><div style="font-size:20px;">'+f.ic+'</div><div class="grow"><div class="name">'+escapeHtml(f.n)+'</div><div class="sub">'+escapeHtml(f.d)+'</div></div>'+
+          '<button class="core-btn '+(on?'on':'')+'" data-action="feat-toggle" data-k="'+f.k+'">'+(on?'✅ On':'Off')+'</button></div>';
+      }).join(''))+
+      '<p class="quest-sub" style="margin-top:6px;">Only you can change these. Try new features on your own family first, then switch them on for others.</p>'+
+      '<button class="btn-secondary" style="width:100%;margin-top:8px;" data-action="feat-close">Done</button></div>';
+  }
+  learnActions['feat-open'] = function(el){
+    var fid = el.dataset.fid; if(!fid || !isAppOwnerUser()) return;
+    FEATADMIN = {fid:fid, flags:null, loading:true}; render();
+    featRef(fid).get().then(function(s){
+      FEATADMIN.flags = Object.assign(featureDefaultsFor(fid), s.exists ? ((s.data()||{}).flags||{}) : {});
+      FEATADMIN.loading = false; render();
+    }).catch(function(e){ console.warn(e); FEATADMIN.loading = false; FEATADMIN.flags = featureDefaultsFor(fid); render(); });
+  };
+  learnActions['feat-close'] = function(){ FEATADMIN = {fid:null, flags:null, loading:false}; render(); };
+  learnActions['feat-toggle'] = function(el){
+    if(!isAppOwnerUser() || !FEATADMIN.fid || !FEATADMIN.flags) return;
+    var k = el.dataset.k; FEATADMIN.flags[k] = !FEATADMIN.flags[k];
+    var fl = Object.assign({}, FEATADMIN.flags);
+    featRef(FEATADMIN.fid).set({flags: fl, updatedAt: Date.now(), by: googleUser().email || ''})
+      .then(function(){ showToast('Saved ✅'); })
+      .catch(function(e){ console.warn(e); FEATADMIN.flags[k] = !FEATADMIN.flags[k]; showToast(e && e.code==='permission-denied' ? 'Blocked by Firebase — publish the v28 rules first' : 'Could not save','error'); render(); });
+    render();
+  };
+
+  /* ---- small shared helpers ---- */
+  function hm2min(s){ var m = /^(\d{1,2}):(\d{2})$/.exec(String(s||'')); return m ? (+m[1])*60 + (+m[2]) : null; }
+  function min2label(n){ return fmtMins(n); }
+  function parentsList(){ return state.data.people.filter(function(p){ return p.role==='parent'; }); }
+  function mediaRef(id){ return db.collection('families').doc(FAMILY_ID + '__media_' + id); }
+  var MEDIA_CACHE = {};
+  function loadMedia(id){
+    if(MEDIA_CACHE[id]) return Promise.resolve(MEDIA_CACHE[id]);
+    return mediaRef(id).get().then(function(s){ var d = s.exists ? (s.data()||{}).data : null; if(d) MEDIA_CACHE[id] = d; return d; });
+  }
+
+  /* ================= 1. Daily timetable (routine quests with times) ================= */
+  var ROUTINE_ON_TIME = 30;   // minutes after the set time that still count as "on time"
+  var ROUTINE_OPENS = 30;     // a routine quest opens this many minutes before its time
+  var ROUTINE_PRESET = [
+    {label:'Wake up on time',        icon:'⏰', time:'06:00', points:5, days:[0,1,2,3,4]},
+    {label:'Wake up on time',        icon:'⏰', time:'08:00', points:5, days:[5,6]},
+    {label:'Make my bed',            icon:'🛏️', time:'06:20', points:2, days:null},
+    {label:'Ready for school',       icon:'🎒', time:'06:40', points:3, days:[0,1,2,3,4]},
+    {label:'Breakfast',              icon:'🥣', time:'06:50', points:2, days:null},
+    {label:'Lunch & rest',           icon:'🍛', time:'14:00', points:2, days:null},
+    {label:'Homework',               icon:'✏️', time:'15:30', points:5, days:[0,1,2,3,4]},
+    {label:'Reading time',           icon:'📗', time:'17:00', points:3, days:null},
+    {label:'Play outside / sport',   icon:'⚽', time:'17:30', points:3, days:null},
+    {label:'Tidy my room',           icon:'🧸', time:'19:00', points:3, days:null},
+    {label:'Dinner with family',     icon:'🍽️', time:'19:30', points:2, days:null},
+    {label:'Pack school bag',        icon:'🎒', time:'20:00', points:2, days:[0,1,2,3,6]},
+    {label:'Bedtime duas & sleep on time', icon:'🌙', time:'20:30', points:5, days:[0,1,2,3,4,6]},
+    {label:'Sleep on time (weekend)', icon:'🌙', time:'21:30', points:5, days:[5]}
+  ];
+  function isRoutine(it){ return it && it.section === 'routine'; }
+  function routineItemsFor(p){
+    return visibleItemsFor(p).filter(isRoutine).sort(function(a,b){ return (hm2min(a.time)||0) - (hm2min(b.time)||0); });
+  }
+  function routineOpensAt(it){
+    if(!isRoutine(it)) return null;
+    var t = hm2min(it.time); if(t == null) return null;
+    var o = Math.max(0, t - ROUTINE_OPENS);
+    return nowMins() < o ? o : null;
+  }
+  function routineIsLate(it){ var t = hm2min(it.time); return t != null && nowMins() > t + ROUTINE_ON_TIME; }
+  function renderTimetableCard(p){
+    if(!feat('timetable')) return '';
+    var list = routineItemsFor(p); if(!list.length) return '';
+    var log = todayLogFor(p), n = nowMins(), nextShown = false;
+    var html = '<p class="section-title">⏰ My Day timetable</p><div class="card tt-card" style="--accent:'+ACCENTS[p.accent]+'">';
+    html += list.map(function(it){
+      var t = hm2min(it.time), isDone = !!log.done[it.id], isPend = !isDone && !!log.pending[it.id];
+      var late = log.late && log.late[it.id], opens = (!isDone && !isPend) ? routineOpensAt(it) : null;
+      var st = isDone ? 'done' : isPend ? 'pending' : opens != null ? 'later' : (n > t + ROUTINE_ON_TIME ? 'late' : 'now');
+      var isNext = !nextShown && (st==='now' || st==='later'); if(isNext) nextShown = true;
+      var tag = isDone ? (late ? '✓ late · ½ pts' : '✓ on time!') : isPend ? '⏳ waiting' : st==='late' ? 'late · ½ pts' : st==='now' ? 'now!' : '';
+      return '<button class="tt-row '+st+(isNext?' next':'')+'" data-action="toggle-item" data-person="'+p.id+'" data-item="'+it.id+'">'+
+        '<span class="tt-time">'+min2label(t)+'</span><span class="tt-dot"></span>'+
+        '<span class="tt-ic">'+it.icon+'</span><span class="tt-lab">'+escapeHtml(it.label)+(tag?'<small>'+tag+'</small>':'')+'</span>'+
+        '<span class="tt-pts">'+(isDone?'✓':'+'+pointsFor(it,p))+'</span></button>';
+    }).join('');
+    html += '<p class="quest-sub" style="margin-top:8px;">Tap when you’ve done it. On time = full points · up to '+ROUTINE_ON_TIME+' min late is still on time · later = half points.</p></div>';
+    return html;
+  }
+  function routineNextFor(p){
+    var log = todayLogFor(p), n = nowMins();
+    return routineItemsFor(p).filter(function(it){ return !log.done[it.id] && !log.pending[it.id] && hm2min(it.time) + ROUTINE_ON_TIME >= n; })[0] || null;
+  }
+  function renderTimetableAdmin(){
+    var items = state.data.dailyItems.filter(isRoutine).sort(function(a,b){ return (hm2min(a.time)||0) - (hm2min(b.time)||0); });
+    var ui = state.ui.tt || (state.ui.tt = {daysKey:'every'});
+    var h = '<div class="card"><p class="field-label">⏰ Daily timetable</p>'+
+      '<p style="font-size:13px;color:var(--ink-soft);margin-bottom:8px;">From waking up to bedtime. Each step opens '+ROUTINE_OPENS+' min before its time. Done on time (up to '+ROUTINE_ON_TIME+' min late) = full points, later = half. Parents approve as usual in Approvals.</p>';
+    if(!items.length) h += '<button class="btn-primary" data-action="tt-preset">✨ Add a ready-made daily routine</button>';
+    h += items.map(function(it){
+      return '<div class="list-row"><div style="font-size:19px;">'+it.icon+'</div><div class="grow"><div class="name">'+escapeHtml(min2label(hm2min(it.time)))+' · '+escapeHtml(it.label)+'</div>'+
+        '<button class="sched-btn" data-action="open-schedule" data-item="'+it.id+'">📅 '+escapeHtml(daysLabel(it))+' · 👧 '+escapeHtml(kidsLabel(it))+' ✎</button></div>'+
+        '<input class="text-input tt-time-in" type="time" value="'+escapeHtml(it.time||'')+'" data-tt-item="'+it.id+'" style="width:96px;margin:0;padding:6px;">'+
+        '<div class="stepper sm"><button data-action="item-pts-dec" data-item="'+it.id+'">−</button><span class="val disp">'+it.points+'</span><button data-action="item-pts-inc" data-item="'+it.id+'">+</button></div>'+
+        '<button class="icon-btn" data-action="delete-item" data-item="'+it.id+'">✕</button></div>';
+    }).join('');
+    if(items.length) h += '<button class="btn-secondary" style="width:100%;margin-top:6px;" data-action="tt-save-times">💾 Save changed times</button>';
+    h += '<p class="field-label" style="margin-top:12px;">Add a step</p>'+
+      '<input class="text-input" id="ttLabel" type="text" maxlength="40" placeholder="e.g. Quran class">'+
+      '<div style="display:flex;gap:8px;"><input class="text-input" id="ttIcon" type="text" maxlength="4" placeholder="Emoji" style="flex:1;"><input class="text-input" id="ttTime" type="time" value="07:00" style="flex:1;"></div>'+
+      '<div class="seg-row">'+DAY_PRESETS.map(function(pr){ return '<button class="seg-btn '+(ui.daysKey===pr.key?'active':'')+'" data-action="tt-days" data-days="'+pr.key+'">'+pr.label+'</button>'; }).join('')+'</div>'+
+      '<button class="btn-primary" data-action="tt-add">➕ Add to timetable</button></div>';
+    return h;
+  }
+  learnActions['tt-days'] = function(el){ (state.ui.tt = state.ui.tt || {}).daysKey = el.dataset.days; render(); };
+  learnActions['tt-preset'] = function(){
+    ROUTINE_PRESET.forEach(function(r){
+      state.data.dailyItems.push({id:uid('item'), section:'routine', label:r.label, icon:r.icon, points:r.points, time:r.time,
+        scope:'kids', days: r.days ? r.days.slice() : null, forKids:null, kidPoints:{}});
+    });
+    showToast('Daily routine added ⏰ Change any time or step below'); persist(); render();
+  };
+  learnActions['tt-add'] = function(){
+    var lab = (document.getElementById('ttLabel')||{}).value, ic = (document.getElementById('ttIcon')||{}).value, tm = (document.getElementById('ttTime')||{}).value;
+    lab = String(lab||'').trim().slice(0,40);
+    if(!lab){ showToast('Type a name for the step','error'); return; }
+    if(hm2min(tm) == null){ showToast('Choose a time','error'); return; }
+    var pr = DAY_PRESETS.filter(function(x){ return x.key === ((state.ui.tt||{}).daysKey||'every'); })[0];
+    state.data.dailyItems.push({id:uid('item'), section:'routine', label:lab, icon:String(ic||'').trim()||'⏰', points:3, time:tm,
+      scope:'kids', days: pr && pr.days ? pr.days.slice() : null, forKids:null, kidPoints:{}});
+    showToast('Added to the timetable ⏰'); persist(); render();
+  };
+  learnActions['tt-save-times'] = function(){
+    var n = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tt-item]'), function(inp){
+      var it = getItem(inp.dataset.ttItem); if(it && hm2min(inp.value) != null && it.time !== inp.value){ it.time = inp.value; n++; }
+    });
+    if(n){ showToast('Saved '+n+' time'+(n>1?'s':'')+' ✅'); persist(); } else showToast('No times changed');
+    render();
+  };
+
+  /* ================= 2. Garden pets ================= */
+  var PET_TYPES = [
+    {k:'kitten', e:'🐱', n:'Kitten'}, {k:'bunny', e:'🐰', n:'Bunny'}, {k:'chick', e:'🐥', n:'Chick'},
+    {k:'lamb', e:'🐑', n:'Lamb'}, {k:'camel', e:'🐫', n:'Camel'}, {k:'horse', e:'🐴', n:'Horse'},
+    {k:'turtle', e:'🐢', n:'Turtle'}, {k:'owl', e:'🦉', n:'Owl'}, {k:'panda', e:'🐼', n:'Panda'}, {k:'dolphin', e:'🐬', n:'Dolphin'}
+  ];
+  var PET_STAGES = [
+    {p:0,    n:'Baby',     size:46, extra:''},
+    {p:60,   n:'Little',   size:56, extra:''},
+    {p:200,  n:'Growing',  size:66, extra:'⭐'},
+    {p:500,  n:'Big',      size:74, extra:'🎀'},
+    {p:1000, n:'Champion', size:82, extra:'🏅'},
+    {p:2000, n:'Legend',   size:90, extra:'👑'}
+  ];
+  var PET_LINES = ['loves your good deeds!', 'says JazakAllah khair!', 'is so proud of you!', 'did a happy dance!', 'wants to see you smile!', 'feels loved — MashaAllah!'];
+  function petOf(p){ return p.pet && p.pet.type ? p.pet : null; }
+  function petXp(p){ var pt = petOf(p); return pt ? Math.max(0, (p.totalLifetime||0) - (pt.start||0)) : 0; }
+  function petStage(p){ var x = petXp(p), i = 0; while(i+1 < PET_STAGES.length && PET_STAGES[i+1].p <= x) i++; return i; }
+  function petMood(p){
+    var today = (p.dayPts||{})[todayStr()] || 0, log = todayLogFor(p);
+    if(log.perfectGiven) return {e:'🤩', t:'is dancing — Perfect Day!'};
+    if(today >= 25) return {e:'😄', t:'is super happy today'};
+    if(today >= 10) return {e:'🙂', t:'is happy — keep going!'};
+    if(today > 0)   return {e:'😊', t:'enjoyed your first quest'};
+    return {e:'🥱', t:'is waiting for your first quest'};
+  }
+  function renderPetCard(p){
+    if(!feat('pet') || p.role !== 'kid') return '';
+    var pt = petOf(p);
+    if(!pt){
+      if(!state.ui.petPick) return '<div class="card pet-card"><p class="field-label">🐣 Adopt a garden pet</p>'+
+        '<p style="font-size:13.5px;margin-bottom:8px;">Your pet grows bigger with every good deed you do. Choose one!</p>'+
+        '<div class="pet-pick">'+PET_TYPES.map(function(t){ return '<button class="pet-opt" data-action="pet-choose" data-person="'+p.id+'" data-type="'+t.k+'">'+t.e+'<small>'+t.n+'</small></button>'; }).join('')+'</div></div>';
+      var ty = PET_TYPES.filter(function(t){ return t.k===state.ui.petPick; })[0] || PET_TYPES[0];
+      return '<div class="card pet-card"><p class="field-label">'+ty.e+' Name your '+ty.n.toLowerCase()+'</p>'+
+        '<input class="text-input" id="petNameIn" maxlength="16" placeholder="e.g. Noor">'+
+        '<button class="btn-primary" data-action="pet-adopt" data-person="'+p.id+'">🐣 Adopt</button>'+
+        '<button class="btn-secondary" style="width:100%;margin-top:6px;" data-action="pet-back">Choose another</button></div>';
+    }
+    var ty2 = PET_TYPES.filter(function(t){ return t.k===pt.type; })[0] || PET_TYPES[0];
+    var si = petStage(p), S = PET_STAGES[si], N = PET_STAGES[si+1], mood = petMood(p), x = petXp(p);
+    var pct = N ? clamp(Math.round((x - S.p)/(N.p - S.p)*100), 0, 100) : 100;
+    var said = state.ui.petSaid && state.ui.petSaid.id === p.id ? state.ui.petSaid.t : '';
+    return '<div class="card pet-card" style="--accent:'+ACCENTS[p.accent]+'">'+
+      '<div class="pet-row"><button class="pet-stage" data-action="pet-pat" data-person="'+p.id+'" aria-label="Pat '+escapeHtml(pt.name)+'">'+
+        '<span class="pet-e" style="font-size:'+S.size+'px;">'+ty2.e+'</span>'+(S.extra?'<span class="pet-x">'+S.extra+'</span>':'')+'<span class="pet-mood">'+mood.e+'</span>'+
+        (said?'<span class="pet-hearts">💚💛💚</span>':'')+'</button>'+
+        '<div class="grow"><p class="disp" style="font-size:20px;line-height:1.1;">'+escapeHtml(pt.name)+'</p>'+
+        '<p class="quest-sub">'+S.n+' '+escapeHtml(ty2.n.toLowerCase())+' · '+escapeHtml(mood.t)+'</p>'+
+        '<div class="bar" style="margin-top:6px;"><i style="width:'+pct+'%;background:var(--accent);"></i></div>'+
+        '<p class="quest-sub">'+(N ? fmtNum(N.p - x)+' growth pts until '+N.n : 'Fully grown legend! 👑')+'</p></div></div>'+
+      (said ? '<p class="pet-say">'+escapeHtml(pt.name)+' '+escapeHtml(said)+'</p>' : '<p class="quest-sub" style="margin-top:6px;">Tap your pet to give it a pat 🤲</p>')+
+    '</div>';
+  }
+  learnActions['pet-choose'] = function(el){ state.ui.petPick = el.dataset.type; render(); };
+  learnActions['pet-back'] = function(){ state.ui.petPick = null; render(); };
+  learnActions['pet-adopt'] = function(el){
+    var p = getPerson(el.dataset.person); if(!p) return;
+    var nm = String((document.getElementById('petNameIn')||{}).value||'').trim().slice(0,16);
+    if(!nm){ showToast('Give your pet a name first','error'); return; }
+    p.pet = {type: state.ui.petPick || 'kitten', name: nm, start: p.totalLifetime || 0, since: Date.now()};
+    state.ui.petPick = null; burstConfetti(); showToast('Welcome, '+nm+'! 🐣'); persist(); render();
+  };
+  learnActions['pet-pat'] = function(el){
+    var p = getPerson(el.dataset.person); if(!p) return;
+    state.ui.petSaid = {id:p.id, t: PET_LINES[Math.floor(Math.random()*PET_LINES.length)]};
+    render();
+    clearTimeout(learnActions['pet-pat'].t);
+    learnActions['pet-pat'].t = setTimeout(function(){ state.ui.petSaid = null; if(state.route.name==='quests') render(); }, 3500);
+  };
+  learnActions['pet-reset'] = function(el){
+    var p = getPerson(el.dataset.person); if(!p || !window.confirm('Let '+p.name+' choose a new pet? The current pet goes away.')) return;
+    delete p.pet; persist(); render();
+  };
+
+  /* ================= 3. Secret missions ================= */
+  function missionsFor(p){ return (state.data.missions||[]).filter(function(m){ return m.kidId === p.id && (m.status==='open' || m.status==='claimed'); }); }
+  function claimedMissions(){ return (state.data.missions||[]).filter(function(m){ return m.status==='claimed'; }); }
+  function renderMissionCards(p){
+    if(!feat('mission')) return '';
+    return missionsFor(p).map(function(m){
+      if(!m.opened) return '<button class="mission sealed" data-action="mission-open" data-id="'+m.id+'">'+
+        '<span class="mission-env">💌</span><span class="grow"><b>Secret mission from '+escapeHtml(m.from||'a parent')+'!</b><small>Tap to open · +'+m.pts+' bonus pts</small></span></button>';
+      return '<div class="mission open"><p class="mission-h">🕵️ Secret mission from '+escapeHtml(m.from||'a parent')+'</p>'+
+        '<p class="mission-t">'+escapeHtml(m.text)+'</p>'+
+        (m.status==='claimed' ? '<p class="quest-sub">⏳ Waiting for '+escapeHtml(m.from||'a parent')+' to check it</p>'
+          : '<button class="btn-primary" data-action="mission-claim" data-id="'+m.id+'">✅ Mission done! (+'+m.pts+')</button>')+'</div>';
+    }).join('');
+  }
+  function getMission(id){ return (state.data.missions||[]).filter(function(m){ return m.id===id; })[0]; }
+  learnActions['mission-open'] = function(el){ var m = getMission(el.dataset.id); if(!m) return; m.opened = true; burstConfetti(); persist(); render(); };
+  learnActions['mission-claim'] = function(el){ var m = getMission(el.dataset.id); if(!m) return; m.status = 'claimed'; m.claimedAt = Date.now(); showToast('Sent to '+(m.from||'a parent')+' ⏳'); persist(); render(); };
+  learnActions['mission-approve'] = function(el){
+    var m = getMission(el.dataset.id), p = m && getPerson(m.kidId); if(!m || !p || m.status!=='claimed') return;
+    m.status = 'done'; m.doneAt = Date.now();
+    earn(p, m.pts, 'bonus'); addHistory({personId:p.id, kind:'bonus', category:'bonus', label:'💌 Secret mission: '+m.text.slice(0,40), points:m.pts});
+    showToast('Mission approved for '+p.name+' (+'+m.pts+') 💌'); persist(); render();
+  };
+  learnActions['mission-decline'] = function(el){ var m = getMission(el.dataset.id); if(!m) return; m.status = 'open'; showToast('Sent back — not done yet'); persist(); render(); };
+  learnActions['mission-cancel'] = function(el){ var m = getMission(el.dataset.id); if(!m) return; m.status = 'cancelled'; persist(); render(); };
+  function renderMissionApprovals(){
+    var rows = claimedMissions(); if(!rows.length) return '';
+    return '<div class="card"><p class="field-label">💌 Secret missions done</p>'+rows.map(function(m){ var p = getPerson(m.kidId);
+      return '<div class="list-row"><div style="font-size:19px;">💌</div><div class="grow"><div class="name">'+escapeHtml(p?p.name:'?')+'</div><div class="sub">'+escapeHtml(m.text)+' · +'+m.pts+' pts</div></div>'+
+        '<button class="icon-btn" style="color:var(--moss);" data-action="mission-approve" data-id="'+m.id+'">✓</button>'+
+        '<button class="icon-btn" style="color:var(--coral);" data-action="mission-decline" data-id="'+m.id+'">✕</button></div>'; }).join('')+'</div>';
+  }
+  function renderMissionAdmin(){
+    var ui = state.ui.mis || (state.ui.mis = {kids:{}, pts:10, from:''});
+    var pars = parentsList(); if(!ui.from && pars[0]) ui.from = pars[0].name;
+    var open = (state.data.missions||[]).filter(function(m){ return m.status==='open'; });
+    return '<div class="card"><p class="field-label">💌 Send a secret mission</p>'+
+      '<p style="font-size:13px;color:var(--ink-soft);margin-bottom:8px;">It arrives as a sealed envelope on the kid’s quests screen. They open it, do it, and you approve the bonus.</p>'+
+      '<textarea class="text-input" id="misText" maxlength="160" style="height:70px;" placeholder="e.g. Help Mimi set the table without being asked 🍽️"></textarea>'+
+      '<p class="field-label">For</p><div class="seg-row">'+kidsList().map(function(k){ return '<button class="seg-btn '+(ui.kids[k.id]?'active':'')+'" data-action="mis-kid" data-person="'+k.id+'">'+escapeHtml(k.name)+'</button>'; }).join('')+'</div>'+
+      '<p class="field-label">From</p><div class="seg-row">'+pars.map(function(pp){ return '<button class="seg-btn '+(ui.from===pp.name?'active':'')+'" data-action="mis-from" data-name="'+escapeHtml(pp.name)+'">'+escapeHtml(pp.name)+'</button>'; }).join('')+'</div>'+
+      '<p class="field-label">Bonus points</p><div class="stepper"><button data-action="mis-pts" data-d="-5">−</button><span class="val disp">'+ui.pts+'</span><button data-action="mis-pts" data-d="5">+</button></div>'+
+      '<button class="btn-primary" data-action="mis-send">💌 Send mission</button>'+
+      (open.length ? '<p class="field-label" style="margin-top:12px;">Not done yet ('+open.length+')</p>'+open.map(function(m){ var p = getPerson(m.kidId);
+        return '<div class="list-row"><div style="font-size:18px;">'+(m.opened?'📖':'💌')+'</div><div class="grow"><div class="name">'+escapeHtml(p?p.name:'?')+'</div><div class="sub">'+escapeHtml(m.text)+' · '+(m.opened?'opened':'not opened yet')+'</div></div>'+
+          '<button class="icon-btn" data-action="mission-cancel" data-id="'+m.id+'">✕</button></div>'; }).join('') : '')+
+    '</div>';
+  }
+  learnActions['mis-kid'] = function(el){ var u = state.ui.mis; u.kids[el.dataset.person] = !u.kids[el.dataset.person]; render(); };
+  learnActions['mis-from'] = function(el){ state.ui.mis.from = el.dataset.name; render(); };
+  learnActions['mis-pts'] = function(el){ var u = state.ui.mis; u.pts = clamp(u.pts + (+el.dataset.d), 5, 200); render(); };
+  learnActions['mis-send'] = function(){
+    var u = state.ui.mis, txt = String((document.getElementById('misText')||{}).value||'').trim().slice(0,160);
+    var ids = Object.keys(u.kids).filter(function(k){ return u.kids[k]; });
+    if(!txt){ showToast('Write the mission first','error'); return; }
+    if(!ids.length){ showToast('Choose at least one kid','error'); return; }
+    state.data.missions = state.data.missions || [];
+    ids.forEach(function(kid){ state.data.missions.push({id:uid('ms'), kidId:kid, text:txt, pts:u.pts, from:u.from||'a parent', status:'open', opened:false, createdAt:Date.now()}); });
+    // keep the list small: drop finished missions older than 30 days
+    var cut = Date.now() - 30*864e5;
+    state.data.missions = state.data.missions.filter(function(m){ return m.status==='open' || m.status==='claimed' || (m.doneAt||m.createdAt) > cut; });
+    state.ui.mis = {kids:{}, pts:10, from:u.from};
+    showToast('Mission sent 💌'); persist(); render();
+  };
+
+  /* ================= 4. Birthdays & milestones ================= */
+  var MILESTONES = [
+    {k:'life100',  ic:'🌿', n:'100 growth points!',   ok:function(p){ return p.totalLifetime >= 100; }},
+    {k:'life500',  ic:'🌳', n:'500 growth points!',   ok:function(p){ return p.totalLifetime >= 500; }},
+    {k:'life1000', ic:'🌟', n:'1,000 growth points!', ok:function(p){ return p.totalLifetime >= 1000; }},
+    {k:'life2000', ic:'💎', n:'2,000 growth points!', ok:function(p){ return p.totalLifetime >= 2000; }},
+    {k:'life5000', ic:'🏔️', n:'5,000 growth points!', ok:function(p){ return p.totalLifetime >= 5000; }},
+    {k:'streak7',  ic:'🔥', n:'7 Perfect Days in a row!',  ok:function(p){ return streakOf(p) >= 7; }},
+    {k:'streak30', ic:'🔥', n:'30 Perfect Days in a row!', ok:function(p){ return streakOf(p) >= 30; }},
+    {k:'star1',    ic:'🏆', n:'First Star of the Week!',   ok:function(p){ return (p.starsWon||0) >= 1; }},
+    {k:'khatm1',   ic:'📖', n:'Finished the whole Quran — MashaAllah!', ok:function(p){ return p.quran && p.quran.khatms >= 1; }}
+  ];
+  function isBirthday(p){ if(!p.birthday) return false; var d = new Date(); return p.birthday === String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  // runs when a kid's own screen opens; shows at most one celebration at a time
+  function checkCelebrations(p){
+    if(!p || p.role!=='kid' || state.modal) return;
+    var yr = new Date().getFullYear();
+    if(feat('birthday') && isBirthday(p) && p.bdayYear !== yr){
+      p.bdayYear = yr;
+      var bonus = typeof state.data.bdayBonus === 'number' ? state.data.bdayBonus : 50;
+      if(bonus > 0){ earn(p, bonus, 'bonus'); addHistory({personId:p.id, kind:'bonus', category:'bonus', label:'🎂 Birthday gift', points:bonus}); }
+      state.modal = {type:'celebrate', personId:p.id, ic:'🎂', title:'Happy Birthday, '+p.name+'!', msg:p.bdayMsg || 'May Allah bless you with a wonderful year full of goodness. We love you!', bonus:bonus, badge:'Birthday Hero '+yr};
+      burstConfetti(); persist(); return;
+    }
+    if(!feat('birthday')) return;
+    p.milestones = p.milestones || {};
+    if(!p.milestonesInit){ MILESTONES.forEach(function(m){ if(m.ok(p)) p.milestones[m.k] = Date.now(); }); p.milestonesInit = true; persist(); return; }
+    var hit = MILESTONES.filter(function(m){ return !p.milestones[m.k] && m.ok(p); })[0];
+    if(hit){
+      p.milestones[hit.k] = Date.now();
+      state.modal = {type:'celebrate', personId:p.id, ic:hit.ic, title:hit.n, msg:'MashaAllah, '+p.name+'! Your hard work is growing your garden. Keep going!', badge:hit.n};
+      burstConfetti(); persist();
+    }
+  }
+  function renderCelebrateModal(m){
+    var p = getPerson(m.personId);
+    return '<div class="modal-overlay" data-action="close-modal"><div class="modal-card celebrate" data-action="stop">'+
+      '<div class="cel-ic">'+m.ic+'</div><h2 class="disp">'+escapeHtml(m.title)+'</h2>'+
+      (p ? '<div style="margin:6px auto;">'+heroSVG(p, 84)+'</div>' : '')+
+      '<p style="font-size:15px;margin:8px 0;">'+escapeHtml(m.msg)+'</p>'+
+      (m.bonus ? '<p class="disp" style="font-size:20px;color:var(--berry);">🎁 +'+m.bonus+' birthday points</p>' : '')+
+      (m.badge ? '<p class="cel-badge">🏅 New badge: '+escapeHtml(m.badge)+'</p>' : '')+
+      (feat('voice') && (state.data.voiceCheers||[]).length ? '<button class="btn-secondary" style="width:100%;margin-bottom:8px;" data-action="voice-play-random">🔊 Play a message from '+escapeHtml(parentsList().map(function(x){ return x.name; }).join(' & ')||'your parents')+'</button>' : '')+
+      '<button class="btn-primary" data-action="close-modal">Alhamdulillah! 🎉</button></div></div>';
+  }
+  function renderBirthdayAdmin(){
+    var kids = kidsList();
+    return '<div class="card"><p class="field-label">🎂 Birthdays & milestones</p>'+
+      '<p style="font-size:13px;color:var(--ink-soft);margin-bottom:8px;">On their birthday the app throws a party: confetti, a badge, your message and a gift of points. Big milestones (100, 500, 1,000 points, streaks, khatm) get a celebration too.</p>'+
+      kids.map(function(k){ var mm = k.birthday ? k.birthday.split('-') : ['',''];
+        return '<div class="list-row" style="flex-wrap:wrap;"><div style="font-size:19px;">🎂</div><div class="grow"><div class="name">'+escapeHtml(k.name)+'</div></div>'+
+          '<select class="text-input" id="bdM_'+k.id+'" style="width:auto;margin:0;padding:6px;"><option value="">Month</option>'+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].map(function(n,i){ var v = String(i+1).padStart(2,'0'); return '<option value="'+v+'"'+(mm[0]===v?' selected':'')+'>'+n+'</option>'; }).join('')+'</select>'+
+          '<select class="text-input" id="bdD_'+k.id+'" style="width:auto;margin:0;padding:6px;"><option value="">Day</option>'+Array.apply(null,{length:31}).map(function(_,i){ var v = String(i+1).padStart(2,'0'); return '<option value="'+v+'"'+(mm[1]===v?' selected':'')+'>'+(i+1)+'</option>'; }).join('')+'</select>'+
+          '<textarea class="text-input" id="bdMsg_'+k.id+'" maxlength="200" style="height:54px;width:100%;margin-top:6px;" placeholder="Your birthday message for '+escapeHtml(k.name)+' (they only see it on the day)">'+escapeHtml(k.bdayMsg||'')+'</textarea></div>';
+      }).join('')+
+      '<p class="field-label">Birthday gift (points)</p><div class="stepper"><button data-action="bd-bonus" data-d="-10">−</button><span class="val disp">'+(typeof state.data.bdayBonus==='number'?state.data.bdayBonus:50)+'</span><button data-action="bd-bonus" data-d="10">+</button></div>'+
+      '<button class="btn-primary" data-action="bd-save">💾 Save birthdays</button></div>';
+  }
+  learnActions['bd-bonus'] = function(el){ var v = typeof state.data.bdayBonus==='number' ? state.data.bdayBonus : 50; state.data.bdayBonus = clamp(v + (+el.dataset.d), 0, 500); persist(); render(); };
+  learnActions['bd-save'] = function(){
+    kidsList().forEach(function(k){
+      var m = (document.getElementById('bdM_'+k.id)||{}).value, d = (document.getElementById('bdD_'+k.id)||{}).value, msg = (document.getElementById('bdMsg_'+k.id)||{}).value;
+      if(m && d) k.birthday = m+'-'+d; else delete k.birthday;
+      k.bdayMsg = String(msg||'').trim().slice(0,200);
+    });
+    showToast('Birthdays saved 🎂'); persist(); render();
+  };
+
+  /* ================= 5. Hero powers (levels unlock looks) ================= */
+  var HERO_POWERS = [
+    {lv:1, ic:'🛡️', n:'Hero badge'},
+    {lv:2, ic:'✨', n:'Sparkle ring'},
+    {lv:3, ic:'🌟', n:'Golden glow'},
+    {lv:4, ic:'🧣', n:'Royal capes (purple & sunset)'},
+    {lv:5, ic:'🌈', n:'Rainbow aura'},
+    {lv:6, ic:'🌌', n:'Galaxy cape'},
+    {lv:7, ic:'👑', n:'Star crown'},
+    {lv:9, ic:'🔥', n:'Legend flame'}
+  ];
+  var LEVEL_CAPES = {royal:{c:'#4B2F9A', lv:4}, sunset:{c:'#E8743B', lv:4}, galaxy:{c:'#1E1240', lv:6}};
+  Object.keys(LEVEL_CAPES).forEach(function(k){ CAPES[k] = LEVEL_CAPES[k].c; });
+  function heroLevel(p){ return landIndex(p.totalLifetime||0) + 1; }
+  function auraClass(p){
+    if(!feat('heroLevels') || p.role !== 'kid') return '';
+    var lv = heroLevel(p);
+    return ' aura'+(lv>=9?9:lv>=7?7:lv>=5?5:lv>=3?3:lv>=2?2:1);
+  }
+  function capeChoicesFor(p){
+    var keys = CAPE_KEYS.slice();
+    if(feat('heroLevels') && p.role==='kid'){ var lv = heroLevel(p); Object.keys(LEVEL_CAPES).forEach(function(k){ if(lv >= LEVEL_CAPES[k].lv) keys.push(k); }); }
+    return keys;
+  }
+  function renderHeroPowers(p){
+    if(!feat('heroLevels') || p.role!=='kid') return '';
+    var lv = heroLevel(p), next = HERO_POWERS.filter(function(x){ return x.lv > lv; })[0];
+    return '<div class="card"><p class="field-label">🦸 My hero powers · Level '+lv+'</p><div class="powers">'+
+      HERO_POWERS.map(function(x){ var on = lv >= x.lv; return '<div class="power '+(on?'on':'')+'"><span>'+(on?x.ic:'🔒')+'</span><small>'+escapeHtml(x.n)+'</small><i>Lv '+x.lv+'</i></div>'; }).join('')+'</div>'+
+      (next ? '<p class="quest-sub" style="margin-top:8px;">Next power at level '+next.lv+': '+next.ic+' '+escapeHtml(next.n)+' — reach '+escapeHtml(land(next.lv-1).n)+' ('+fmtNum(Math.max(0, land(next.lv-1).p - p.totalLifetime))+' more growth pts)</p>' : '<p class="quest-sub" style="margin-top:8px;">Every power unlocked — legend! 👑</p>')+
+      '</div>';
+  }
+
+  /* ================= 6. Voice cheers ================= */
+  var REC = {rec:null, chunks:[], timer:null, stream:null};
+  function renderVoiceAdmin(){
+    var list = state.data.voiceCheers || [];
+    return '<div class="card"><p class="field-label">🎙️ Voice cheers</p>'+
+      '<p style="font-size:13px;color:var(--ink-soft);margin-bottom:8px;">Record short messages (up to 8 seconds), like “MashaAllah, well done!”. Kids can play one after a Perfect Day, a birthday or a milestone.</p>'+
+      list.map(function(v){ return '<div class="list-row"><div style="font-size:19px;">🔊</div><div class="grow"><div class="name">'+escapeHtml(v.title||'Cheer')+'</div><div class="sub">by '+escapeHtml(v.by||'')+' · '+timeAgo(v.ts)+'</div></div>'+
+        '<button class="icon-btn" data-action="voice-play" data-id="'+v.id+'">▶</button><button class="icon-btn" data-action="voice-del" data-id="'+v.id+'">✕</button></div>'; }).join('')+
+      (list.length < 8 ? (REC.rec ? '<button class="btn-primary" style="background:var(--coral);" data-action="voice-stop">⏹ Stop recording</button>'
+        : '<input class="text-input" id="voiceTitle" maxlength="30" placeholder="Name it, e.g. ABBA says well done">'+
+          '<div class="seg-row">'+parentsList().map(function(pp,i){ return '<button class="seg-btn '+((state.ui.voiceBy||(parentsList()[0]||{}).name)===pp.name?'active':'')+'" data-action="voice-by" data-name="'+escapeHtml(pp.name)+'">'+escapeHtml(pp.name)+'</button>'; }).join('')+'</div>'+
+          '<button class="btn-primary" data-action="voice-rec">🎙️ Record a cheer</button>') : '<p class="quest-sub">8 cheers is the most — delete one to add another.</p>')+
+    '</div>';
+  }
+  learnActions['voice-by'] = function(el){ state.ui.voiceBy = el.dataset.name; render(); };
+  learnActions['voice-rec'] = function(){
+    if(!navigator.mediaDevices || !window.MediaRecorder){ showToast('This browser can’t record audio','error'); return; }
+    var title = String((document.getElementById('voiceTitle')||{}).value||'').trim().slice(0,30) || 'Cheer';
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      var opts = {}; ['audio/webm;codecs=opus','audio/mp4','audio/webm'].some(function(t){ if(MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)){ opts.mimeType = t; return true; } return false; });
+      opts.audioBitsPerSecond = 32000;
+      var rec = new MediaRecorder(stream, opts);
+      REC = {rec:rec, chunks:[], stream:stream, title:title, timer:null};
+      rec.ondataavailable = function(e){ if(e.data && e.data.size) REC.chunks.push(e.data); };
+      rec.onstop = function(){
+        try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+        var blob = new Blob(REC.chunks, {type: rec.mimeType || 'audio/webm'}), t2 = REC.title;
+        REC = {rec:null, chunks:[], timer:null, stream:null}; render();
+        if(blob.size > 700000){ showToast('Too long — keep it short','error'); return; }
+        var fr = new FileReader();
+        fr.onload = function(){
+          var id = uid('vc').replace(/[^a-z0-9_]/gi,'').toLowerCase();
+          mediaRef(id).set({kind:'voice', data: fr.result, ts: Date.now()}).then(function(){
+            MEDIA_CACHE[id] = fr.result;
+            state.data.voiceCheers = state.data.voiceCheers || [];
+            state.data.voiceCheers.push({id:id, title:t2, by: state.ui.voiceBy || ((parentsList()[0]||{}).name||''), ts:Date.now()});
+            showToast('Cheer saved 🎙️'); persist(); render();
+          }).catch(function(e){ console.warn(e); showToast('Could not save the recording','error'); });
+        };
+        fr.readAsDataURL(blob);
+      };
+      rec.start(); render();
+      REC.timer = setTimeout(function(){ if(REC.rec && REC.rec.state==='recording') REC.rec.stop(); }, 8000);
+    }).catch(function(){ showToast('Microphone permission needed','error'); });
+  };
+  learnActions['voice-stop'] = function(){ if(REC.rec && REC.rec.state==='recording'){ clearTimeout(REC.timer); REC.rec.stop(); } };
+  function playVoice(id){
+    loadMedia(id).then(function(d){ if(!d){ showToast('Message not found','error'); return; } var a = new Audio(d); a.play().catch(function(){ showToast('Tap again to play','error'); }); })
+      .catch(function(){ showToast('Could not load the message','error'); });
+  }
+  learnActions['voice-play'] = function(el){ playVoice(el.dataset.id); };
+  learnActions['voice-play-random'] = function(){ var l = state.data.voiceCheers || []; if(l.length) playVoice(l[Math.floor(Math.random()*l.length)].id); };
+  learnActions['voice-del'] = function(el){
+    var id = el.dataset.id; if(!window.confirm('Delete this cheer?')) return;
+    state.data.voiceCheers = (state.data.voiceCheers||[]).filter(function(v){ return v.id !== id; });
+    mediaRef(id).delete().catch(function(){}); persist(); render();
+  };
+  function renderVoiceKidButton(){
+    if(!feat('voice') || !(state.data.voiceCheers||[]).length) return '';
+    return '<button class="btn-secondary voice-kid" style="width:100%;margin-top:10px;" data-action="voice-play-random">🔊 Play a cheer from '+escapeHtml(parentsList().map(function(x){ return x.name; }).join(' & ')||'your parents')+'</button>';
+  }
+
+  /* ================= 7. Family memory book ================= */
+  function renderMemoriesScreen(){
+    var list = (state.data.memories||[]).slice().sort(function(a,b){ return (b.date||'').localeCompare(a.date||'') || b.ts - a.ts; });
+    var canAdd = state.parentUnlocked;
+    var h = '<div class="screen"><div class="parent-topbar"><h2 class="disp">📸 Our memory book</h2><button class="btn-ghost" data-action="go-home">Back</button></div>';
+    if(canAdd){
+      var mu = state.ui.mem || (state.ui.mem = {kids:{}});
+      h += '<div class="card"><p class="field-label">➕ Add a memory</p>'+
+        '<input class="text-input" id="memCap" maxlength="80" placeholder="e.g. Maazin’s first full week of salah 🕌">'+
+        '<input class="text-input" id="memDate" type="date" value="'+todayStr()+'">'+
+        '<div class="seg-row">'+kidsList().map(function(k){ return '<button class="seg-btn '+(mu.kids[k.id]?'active':'')+'" data-action="mem-kid" data-person="'+k.id+'">'+escapeHtml(k.name)+'</button>'; }).join('')+'</div>'+
+        (mu.photo ? '<img src="'+mu.photo+'" alt="" style="width:100%;border-radius:14px;margin-bottom:8px;">' : '')+
+        '<label class="btn-secondary photo-btn" style="width:100%;text-align:center;">📷 '+(mu.photo?'Change photo':'Choose a photo')+'<input type="file" accept="image/*" style="display:none;" data-change="memory-file"></label>'+
+        '<button class="btn-primary" style="margin-top:8px;" data-action="mem-add"'+(mu.busy?' disabled':'')+'>'+(mu.busy?'⏳ Saving…':'💾 Save memory')+'</button></div>';
+    } else h += '<p class="quest-sub" style="margin-bottom:10px;">Parents add memories from Parent Mode → 🌟 Specials.</p>';
+    if(!list.length) h += '<div class="empty-state"><span class="em">📸</span>No memories yet.</div>';
+    h += '<div class="mem-line">'+list.map(function(m){
+      var img = MEDIA_CACHE[m.id];
+      if(!img && m.hasPhoto && !m._loading){ m._loading = true; loadMedia(m.id).then(function(){ render(); }).catch(function(){}); }
+      var who = (m.kids||[]).map(function(id){ var k = getPerson(id); return k ? k.name : ''; }).filter(Boolean).join(', ');
+      return '<div class="mem-item"><div class="mem-date">'+escapeHtml(m.date ? new Date(m.date+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}) : '')+'</div>'+
+        '<div class="card mem-card">'+(m.hasPhoto ? (img ? '<img src="'+img+'" alt="">' : '<div class="mem-ph">⏳</div>') : '')+
+        '<p class="mem-cap">'+escapeHtml(m.caption||'')+'</p>'+(who?'<p class="quest-sub">👧 '+escapeHtml(who)+'</p>':'')+
+        (canAdd ? '<button class="btn-ghost" style="color:var(--coral);font-size:12px;" data-action="mem-del" data-id="'+m.id+'">Delete</button>' : '')+'</div></div>';
+    }).join('')+'</div></div>';
+    return h;
+  }
+  function memoryFile(file){
+    if(!file || !/^image\//.test(file.type||'image/')){ showToast('Please choose a photo','error'); return; }
+    var fr = new FileReader();
+    fr.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var max = 1000, w = img.width, h = img.height, sc = Math.min(1, max/Math.max(w,h));
+        var cv = document.createElement('canvas'); cv.width = Math.round(w*sc); cv.height = Math.round(h*sc);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        var q = 0.75, url = cv.toDataURL('image/jpeg', q);
+        while(url.length > 650000 && q > 0.35){ q -= 0.1; url = cv.toDataURL('image/jpeg', q); }
+        (state.ui.mem = state.ui.mem || {kids:{}}).photo = url; render();
+      };
+      img.onerror = function(){ showToast('That photo can’t be opened','error'); };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+  learnActions['mem-kid'] = function(el){ var u = state.ui.mem; u.kids[el.dataset.person] = !u.kids[el.dataset.person]; render(); };
+  learnActions['mem-add'] = function(){
+    var u = state.ui.mem || {kids:{}}, cap = String((document.getElementById('memCap')||{}).value||'').trim().slice(0,80), dt = (document.getElementById('memDate')||{}).value || todayStr();
+    if(!cap && !u.photo){ showToast('Add a photo or a caption','error'); return; }
+    var id = uid('mem').replace(/[^a-z0-9_]/gi,'').toLowerCase();
+    var rec = {id:id, caption:cap, date:dt, kids:Object.keys(u.kids).filter(function(k){ return u.kids[k]; }), hasPhoto:!!u.photo, ts:Date.now()};
+    var done = function(){ state.data.memories = state.data.memories || []; state.data.memories.push(rec); state.ui.mem = {kids:{}}; showToast('Memory saved 📸'); persist(); render(); };
+    if(!u.photo) return done();
+    u.busy = true; render();
+    mediaRef(id).set({kind:'photo', data:u.photo, ts:Date.now()}).then(function(){ MEDIA_CACHE[id] = u.photo; done(); })
+      .catch(function(e){ console.warn(e); u.busy = false; showToast('Could not save the photo','error'); render(); });
+  };
+  learnActions['mem-del'] = function(el){
+    var id = el.dataset.id; if(!window.confirm('Delete this memory?')) return;
+    state.data.memories = (state.data.memories||[]).filter(function(m){ return m.id !== id; });
+    mediaRef(id).delete().catch(function(){}); persist(); render();
+  };
+  learnActions['open-memories'] = function(){ state.route = {name:'memories'}; render(); };
+  function renderMemoryHomeCard(){
+    if(!feat('memories')) return '';
+    var l = (state.data.memories||[]).slice().sort(function(a,b){ return (b.date||'').localeCompare(a.date||''); }), m = l[0];
+    return '<button class="card mem-home" data-action="open-memories"><span style="font-size:30px;">📸</span><span class="grow" style="text-align:left;"><b>Our memory book</b><small>'+(m ? escapeHtml(m.caption||'A new memory')+' · '+l.length+' memories' : 'Big moments, all in one place')+'</small></span><span>›</span></button>';
+  }
+
+  /* ================= 8. Our own Islamic content ================= */
+  var OWN_TYPES = {dua:{ic:'🤲', n:'Dua'}, ayah:{ic:'📖', n:'Ayah'}, hadith:{ic:'🕌', n:'Hadith'}, story:{ic:'📜', n:'Story'}};
+  function renderOwnContentLearn(){
+    if(!feat('ownContent')) return '';
+    var list = state.data.ownContent || []; if(!list.length) return '';
+    var open = state.ui.ownOpen;
+    return '<div class="card own-card"><p class="field-label">💚 From our family</p>'+list.slice().reverse().map(function(c){
+      var T = OWN_TYPES[c.type] || OWN_TYPES.dua, isOpen = open === c.id;
+      return '<button class="own-row" data-action="own-open" data-id="'+c.id+'"><span>'+T.ic+'</span><span class="grow"><b>'+escapeHtml(c.title)+'</b><small>'+T.n+'</small></span><span>'+(isOpen?'▲':'▼')+'</span></button>'+
+        (isOpen ? '<div class="own-body">'+(c.arabic?'<p class="own-ar" dir="rtl" lang="ar">'+escapeHtml(c.arabic)+'</p>':'')+'<p>'+escapeHtml(c.text)+'</p><p class="quest-sub">📚 '+escapeHtml(c.source)+'</p></div>' : '');
+    }).join('')+'</div>';
+  }
+  learnActions['own-open'] = function(el){ state.ui.ownOpen = state.ui.ownOpen === el.dataset.id ? null : el.dataset.id; render(); };
+  function renderOwnContentAdmin(){
+    var ui = state.ui.own || (state.ui.own = {type:'dua'}), list = state.data.ownContent || [];
+    return '<div class="card"><p class="field-label">📜 Our own Islamic content</p>'+
+      '<div class="note-box" style="margin-bottom:8px;">Only from the Quran and sahih hadith, in kid-friendly words. Always write the reference (e.g. Surah Al-Baqarah 2:201, Sahih al-Bukhari 6094). No pictures of prophets.</div>'+
+      list.map(function(c){ var T = OWN_TYPES[c.type]||OWN_TYPES.dua; return '<div class="list-row"><div style="font-size:19px;">'+T.ic+'</div><div class="grow"><div class="name">'+escapeHtml(c.title)+'</div><div class="sub">'+escapeHtml(c.source)+'</div></div><button class="icon-btn" data-action="own-del" data-id="'+c.id+'">✕</button></div>'; }).join('')+
+      '<div class="seg-row">'+Object.keys(OWN_TYPES).map(function(k){ return '<button class="seg-btn '+(ui.type===k?'active':'')+'" data-action="own-type" data-t="'+k+'">'+OWN_TYPES[k].ic+' '+OWN_TYPES[k].n+'</button>'; }).join('')+'</div>'+
+      '<input class="text-input" id="ownTitle" maxlength="60" placeholder="Title, e.g. Dua before sleeping">'+
+      '<textarea class="text-input" id="ownAr" dir="rtl" maxlength="600" style="height:56px;" placeholder="Arabic (optional)"></textarea>'+
+      '<textarea class="text-input" id="ownText" maxlength="1200" style="height:90px;" placeholder="Meaning / story in simple words"></textarea>'+
+      '<input class="text-input" id="ownSrc" maxlength="120" placeholder="Reference (required)">'+
+      '<button class="btn-primary" data-action="own-add">➕ Add for our kids</button></div>';
+  }
+  learnActions['own-type'] = function(el){ state.ui.own.type = el.dataset.t; render(); };
+  learnActions['own-add'] = function(){
+    var g = function(id){ return String((document.getElementById(id)||{}).value||'').trim(); };
+    var t = g('ownTitle'), tx = g('ownText'), src = g('ownSrc'), ar = g('ownAr');
+    if(!t || !tx){ showToast('Add a title and the text','error'); return; }
+    if(src.length < 4){ showToast('Please add the Quran or hadith reference','error'); return; }
+    state.data.ownContent = state.data.ownContent || [];
+    state.data.ownContent.push({id:uid('oc'), type:(state.ui.own||{}).type||'dua', title:t.slice(0,60), arabic:ar.slice(0,600), text:tx.slice(0,1200), source:src.slice(0,120), ts:Date.now()});
+    showToast('Added for your kids 💚'); persist(); render();
+  };
+  learnActions['own-del'] = function(el){ if(!window.confirm('Delete this?')) return; state.data.ownContent = (state.data.ownContent||[]).filter(function(c){ return c.id !== el.dataset.id; }); persist(); render(); };
+
+  /* ================= Parent Mode → 🌟 Specials ================= */
+  function renderParentSpecials(){
+    var h = '<div class="note-box" style="margin-bottom:12px;">🌟 <b>Family specials.</b> These extras are switched on for your family by the app owner.</div>';
+    if(feat('timetable')) h += renderTimetableAdmin();
+    if(feat('mission')) h += renderMissionAdmin();
+    if(feat('birthday')) h += renderBirthdayAdmin();
+    if(feat('voice')) h += renderVoiceAdmin();
+    if(feat('memories')) h += '<div class="card"><p class="field-label">📸 Family memory book</p><p style="font-size:13px;color:var(--ink-soft);margin-bottom:8px;">'+(state.data.memories||[]).length+' memories saved.</p><button class="btn-primary" data-action="open-memories">Open & add memories</button></div>';
+    if(feat('ownContent')) h += renderOwnContentAdmin();
+    if(feat('pet')) h += '<div class="card"><p class="field-label">🐣 Garden pets</p>'+kidsList().map(function(k){ var pt = petOf(k), ty = pt && PET_TYPES.filter(function(t){ return t.k===pt.type; })[0];
+      return '<div class="list-row"><div style="font-size:22px;">'+(ty?ty.e:'🥚')+'</div><div class="grow"><div class="name">'+escapeHtml(k.name)+'</div><div class="sub">'+(pt ? escapeHtml(pt.name)+' · '+PET_STAGES[petStage(k)].n : 'No pet yet — they choose one on their quests screen')+'</div></div>'+
+        (pt ? '<button class="btn-secondary" style="padding:6px 10px;font-size:12.5px;" data-action="pet-reset" data-person="'+k.id+'">New pet</button>' : '')+'</div>'; }).join('')+'</div>';
+    return h;
+  }
+
+  /* ================= Founding Family home layout ================= */
+  function renderFounderHome(){
+    var kids = kidsList(), parents = parentsList();
+    var week = computeRankedFrom(weekStartKey()), day = computeRankedFrom(todayStr());
+    var champ = function(rows){ var top = rows.length ? rows[0].total : 0; if(top<=0) return '—'; return rows.filter(function(r){ return r.total===top; }).map(function(r){ return escapeHtml(r.person.name); }).join(' & ')+' · '+top; };
+    var html = '<div class="screen founder-home">'+
+      '<div class="crest">'+
+        '<div class="crest-top"><span class="crest-badge">🌟 Founding Family</span>'+
+          '<span class="header-btns">'+(isStandalone() ? '' : '<button class="btn-ghost" data-action="install-app">📲</button>')+'<button class="btn-ghost" data-action="manual-sync" aria-label="Refresh">🔄</button></span></div>'+
+        '<p class="crest-greet">Assalamu alaikum! '+getGreeting()+'</p>'+
+        '<h1 class="disp crest-title">Barakah Garden</h1>'+
+        (hijriLabel() ? '<p class="hijri">🌙 '+hijriLabel()+'</p>' : '')+renderNextPrayer()+
+        '<div class="crest-stars"><div><small>🌟 Star of the Week</small><b>'+champ(week)+'</b></div><div><small>☀️ Daily Star</small><b>'+champ(day)+'</b></div></div>'+
+      '</div>';
+    html += renderReportPrompt() + renderRamadanBanner();
+    if(kids.length){
+      html += '<p class="section-title">Our heroes</p><div class="hero-grid">'+kids.map(function(k){
+        var log = todayLogFor(k), items = visibleItemsFor(k), done = items.filter(function(it){ return log.done[it.id]; }).length;
+        var pct = items.length ? Math.round(done/items.length*100) : 0, pt = petOf(k), ty = pt && PET_TYPES.filter(function(t){ return t.k===pt.type; })[0];
+        var nx = feat('timetable') ? routineNextFor(k) : null, sealed = feat('mission') && missionsFor(k).some(function(m){ return !m.opened; });
+        return '<button class="hero-tile" style="--k:'+ACCENTS[k.accent]+'" data-action="open-person" data-person="'+k.id+'">'+
+          (sealed ? '<span class="tile-mail">💌</span>' : '')+(isBirthday(k) && feat('birthday') ? '<span class="tile-bday">🎂</span>' : '')+
+          '<span class="tile-ava'+auraClass(k)+'">'+heroSVG(k, 66)+(ty?'<span class="tile-pet">'+ty.e+'</span>':'')+'</span>'+
+          '<span class="tile-nm">'+escapeHtml(k.name)+'</span><span class="tile-lv">Lv '+heroLevel(k)+' · ⭐ '+fmtNum(k.points)+' · 🔥 '+streakOf(k)+'</span>'+
+          '<span class="tile-bar"><i style="width:'+pct+'%"></i></span><span class="tile-sub">✅ '+done+'/'+items.length+' today</span>'+
+          (nx ? '<span class="tile-next">⏰ '+min2label(hm2min(nx.time))+' '+escapeHtml(nx.label)+'</span>' : '')+
+        '</button>';
+      }).join('')+'</div>';
+    } else html += '<div class="empty-state"><span class="em">🌱</span>No kids yet — add one in Parent Mode → Members.</div>';
+    html += renderJarHome() + renderMemoryHomeCard() + (state.data.learnOn ? renderGemCard(null, true) : '');
+    if(parents.length){
+      html += '<p class="section-title">Parents</p><div class="parents">'+parents.map(function(p){
+        return '<button class="pp" data-action="open-person" data-person="'+p.id+'">'+faceFor(p,42)+'<span class="pp-txt"><b>'+escapeHtml(p.name)+'</b>'+(p.hero&&p.hero.title?'<small>'+escapeHtml(p.hero.title)+'</small>':'')+'</span></button>';
+      }).join('')+'</div>';
+    }
+    return html + '</div>';
+  }
+  function renderFounderRibbon(){ return feat('founderLook') ? '<div class="founder-ribbon">🌟 Founding Family</div>' : ''; }
+  // used by the change listener for file inputs added in v28
+  var CHANGE_HANDLERS = {'memory-file': function(el){ memoryFile(el.files[0]); el.value=''; }};
+
+
   /* ============ bottom tab bar ============ */
   function renderTabbar(active){
     var pending = countAllPending();
@@ -6050,6 +7093,7 @@
     });
     n += devicePending();
     n += state.data.owed.length;
+    if(feat('mission')) n += claimedMissions().length;
     return n;
   }
   function renderParent(){
@@ -6062,6 +7106,7 @@
       : tab==='learn' ? renderParentLearn()
       : tab==='devices' ? renderParentDevices()
       : tab==='report' ? renderParentReport()
+      : tab==='specials' ? renderParentSpecials()
       : renderParentSettings();
     var pendingCount = countAllPending();
     return '<div class="screen parent-screen">'+
@@ -6069,6 +7114,7 @@
       '<div class="parent-tabs">'+
         '<button class="ptab '+(tab==='approvals'?'active':'')+'" data-action="parent-tab" data-tab="approvals">Approvals'+(pendingCount?' ('+pendingCount+')':'')+'</button>'+
         '<button class="ptab '+(tab==='report'?'active':'')+'" data-action="parent-tab" data-tab="report">\uD83D\uDCCA Report</button>'+
+        (anySpecial() ? '<button class="ptab special '+(tab==='specials'?'active':'')+'" data-action="parent-tab" data-tab="specials">🌟 Specials</button>' : '')+
         '<button class="ptab '+(tab==='members'?'active':'')+'" data-action="parent-tab" data-tab="members">Members</button>'+
         '<button class="ptab '+(tab==='items'?'active':'')+'" data-action="parent-tab" data-tab="items">Daily Items</button>'+
         '<button class="ptab '+(tab==='rewards'?'active':'')+'" data-action="parent-tab" data-tab="rewards">Rewards</button>'+
@@ -6107,6 +7153,7 @@
 
     extra += renderPassApprovals();
     extra += renderLearnApprovals();
+    if(feat('mission')) extra += renderMissionApprovals();
     if(devicePending()) extra += '<div class="card"><p class="field-label">\uD83D\uDD10 New devices</p><p style="font-size:13.5px;margin-bottom:8px;">'+devicePending()+' device'+(devicePending()>1?'s are':' is')+' asking to join your family app.</p><button class="btn-primary" data-action="parent-tab" data-tab="devices">Review in \uD83D\uDD10 Devices</button></div>';
     // Quran reading
     var qRows = [];
@@ -6201,7 +7248,7 @@
       '<p class="field-label">Chest emblem</p><div class="seg-row">'+
         HERO_EMBLEM_KEYS.map(function(e){ return opt('emblem', e, HERO_EMBLEMS[e].label, h.emblem===e); }).join('')+'</div>'+
       '<p class="field-label">Cape</p><div class="color-pick-row" style="margin-bottom:12px;">'+
-        CAPE_KEYS.map(function(c){ return '<button class="color-pick '+(h.cape===c?'active':'')+'" style="background:'+CAPES[c]+';" data-action="member-hero" data-person="'+p.id+'" data-field="cape" data-value="'+c+'" aria-label="'+c+' cape"></button>'; }).join('')+'</div>'+
+        capeChoicesFor(p).map(function(c){ return '<button class="color-pick '+(h.cape===c?'active':'')+'" style="background:'+CAPES[c]+';" data-action="member-hero" data-person="'+p.id+'" data-field="cape" data-value="'+c+'" aria-label="'+c+' cape"></button>'; }).join('')+'</div>'+
       '<p class="field-label">Skin tone</p><div class="color-pick-row">'+
         SKINS.map(function(s,i){ return '<button class="color-pick '+(h.skin===i?'active':'')+'" style="background:'+s+';" data-action="member-hero" data-person="'+p.id+'" data-field="skin" data-value="'+i+'" aria-label="skin tone '+(i+1)+'"></button>'; }).join('')+'</div>';
   }
@@ -6285,8 +7332,8 @@
   function renderParentRewards(){
     ensureRewardUi();
     var r = state.ui.reward;
-    var rows = state.data.rewards.map(function(rw){
-      return '<div class="list-row"><div style="font-size:19px;">'+REWARD_CATS[rw.category].icon+'</div>'+
+    var rows = state.data.rewards.slice().sort(function(a,b){ return REWARD_CAT_ORDER.indexOf(a.category) - REWARD_CAT_ORDER.indexOf(b.category) || a.cost - b.cost; }).map(function(rw){
+      return '<div class="list-row"><div style="font-size:19px;">'+(rw.icon||REWARD_CATS[rw.category].icon)+'</div>'+
         '<div class="grow"><div class="name">'+escapeHtml(rw.label)+'</div><div class="sub">'+rw.cost+' pts \u00B7 '+state.data.currency+' '+fmtMoney(cashPriceFor(rw))+(rw.cashPrice?' (custom)':'')+' \u00B7 '+REWARD_CATS[rw.category].label+'</div></div>'+
         '<button class="icon-btn" data-action="edit-reward" data-reward="'+rw.id+'" title="Edit">\u270e</button>'+
         '<button class="icon-btn" data-action="delete-reward" data-reward="'+rw.id+'" title="Delete">\u2715</button></div>';
@@ -6295,6 +7342,7 @@
     return '<div class="card"><p class="field-label">Reward catalog</p>'+(rows || '<p style="color:var(--ink-soft);font-size:14px;">No rewards yet.</p>')+'</div>'+
       '<div class="card"><p class="field-label">Add a reward</p>'+
       '<input class="text-input" id="rewardLabelInput" type="text" placeholder="e.g. Extra bedtime story" value="'+escapeHtml(r.label)+'">'+
+      '<input class="text-input" id="rewardIconInput" type="text" maxlength="4" placeholder="Emoji (optional), e.g. 🏊">'+
       '<p class="field-label">Category</p><div class="seg-row">'+catBtns+'</div>'+
       '<p class="field-label">Cost (points)</p>'+
       '<div class="stepper"><button data-action="reward-pts-dec">\u2212</button><span class="val disp">'+r.cost+'</span><button data-action="reward-pts-inc">+</button></div>'+
@@ -6398,6 +7446,7 @@
   function renderModal(){
     var m = state.modal;
     if(!m) return '';
+    if(m.type==='celebrate') return renderCelebrateModal(m);
     if(m.type==='moneyEntry'){
       var person = getPerson(m.personId);
       if(!person){ state.modal=null; return ''; }
@@ -6576,10 +7625,11 @@
         : name==='quests' ? renderQuests(k) : name==='journey' ? renderJourney(k) : name==='learn' ? renderLearn(k) : renderShop(k);
       html = '<div class="screen" style="--accent:'+(k?ACCENTS[k.accent]:'var(--moss)')+'">'+body+'</div>';
     }
+    else if(name==='memories') html = feat('memories') ? renderMemoriesScreen() : renderHome();
     else if(name==='person') html = renderParentPerson();
     else if(name==='parent') html = state.parentUnlocked ? renderParent() : renderParentLock();
-    else { name = 'home'; html = renderHome(); }
-    var active = state.route.name==='person' ? 'home' : state.route.name;
+    else { name = 'home'; html = feat('founderLook') ? renderFounderHome() : renderHome(); }
+    var active = (state.route.name==='person' || state.route.name==='memories') ? 'home' : state.route.name;
     // keep scroll position when re-rendering the same screen (e.g. after tapping a quest)
     var key = active + '|' + (state.ui.kidId||'') + '|' + (state.route.tab||'');
     var y = window.scrollY;
@@ -6624,6 +7674,7 @@
     render();
   };
   actions['pick-kid'] = function(el){ state.ui.kidId = el.dataset.person; render(); };
+  actions['shop-cat'] = function(el){ state.ui.shopCat = el.dataset.cat; render(); };
   actions['set-goal'] = function(el){
     var p = getPerson(el.dataset.person), r = getReward(el.dataset.reward);
     if(!p || !r) return;
@@ -6637,6 +7688,7 @@
   function awardItem(p, item, log){
     log.done[item.id] = true;
     var pts = pointsFor(item, p);
+    if(isRoutine(item) && log.late && log.late[item.id]) pts = Math.ceil(pts / 2);   // v28: late timetable step = half points
     log.awarded = log.awarded || {};
     log.awarded[item.id] = pts;            // remember what was given, for an exact undo
     earn(p, pts, item.section);
@@ -6698,12 +7750,15 @@
       }
       var opensAt = !log.pending[item.id] ? itemOpensAt(item) : null;
       if(opensAt != null){ showToast('\uD83D\uDD4C '+item.label+' opens at '+fmtMins(opensAt)); return; }
+      var rOpens = !log.pending[item.id] ? routineOpensAt(item) : null;
+      if(rOpens != null){ showToast('⏰ '+item.label+' opens at '+fmtMins(rOpens)); return; }
       if(log.pending[item.id]){
         delete log.pending[item.id]; // cancel their own pending request
         showToast('Request canceled');
       } else {
         log.pending[item.id] = true;
-        showToast('Sent to a parent for approval \u23F3');
+        if(isRoutine(item)){ log.late = log.late || {}; if(routineIsLate(item)) log.late[item.id] = true; else delete log.late[item.id]; }
+        showToast(isRoutine(item) && log.late && log.late[item.id] ? 'A bit late — still half points ⏳' : isRoutine(item) ? 'On time! ⏰ Sent to a parent ⏳' : 'Sent to a parent for approval \u23F3');
       }
       persist(); render();
       return;
@@ -6910,6 +7965,8 @@
     var cashEl = document.getElementById('rewardCashInput');
     var cash = cashEl ? parseFloat(cashEl.value) : NaN;
     var newRw = {id:uid('rw'), label:label, cost:r.cost, category:r.category};
+    var icEl = document.getElementById('rewardIconInput'), ic = icEl ? icEl.value.trim() : '';
+    if(ic) newRw.icon = ic.slice(0,4);
     if(!isNaN(cash) && cash > 0) newRw.cashPrice = Math.round(cash*100)/100;
     state.data.rewards.push(newRw);
     state.ui.reward = {label:'', category:r.category, cost:20};
@@ -7208,6 +8265,7 @@
   /* ============ event delegation ============ */
   document.getElementById('app-root').addEventListener('change', function(e){
     var el = e.target;
+    if(el && el.dataset.change && CHANGE_HANDLERS[el.dataset.change] && el.files && el.files[0]){ CHANGE_HANDLERS[el.dataset.change](el); return; }
     if(el && el.dataset.change === 'photo-file' && el.files && el.files[0]){
       loadPhotoFile(el.files[0], el.dataset.person); el.value = ''; return;
     }
@@ -7246,6 +8304,7 @@
 
   /* ============ init (Firebase) ============ */
   function init(){
+    try{ if(localStorage.getItem('bg_founder')==='1') applyFounderLook(true); }catch(e){}
     document.getElementById('app').innerHTML = renderLoading();
     state.data = defaultData(); // shown briefly until the real data arrives
     if(typeof firebase === 'undefined' || !FIREBASE_CONFIG || FIREBASE_CONFIG.apiKey === 'PASTE_YOUR_API_KEY'){
