@@ -1,0 +1,580 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Barakah Garden//Ramadan reminders//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Ramadan reminders
+BEGIN:VEVENT
+UID:ramadan1448-36@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270103T170000
+DTEND:20270103T171000
+SUMMARY:🌙 36 days until Ramadan
+DESCRIPTION:🧹 Tidy your salah corner and fold your prayer mat neatly.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:36 days until Ramadan. Tidy your salah corner and fold your p
+ rayer mat neatly.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-35@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270104T170000
+DTEND:20270104T171000
+SUMMARY:🌙 35 days until Ramadan
+DESCRIPTION:🥣 There is blessing in suhoor\, the meal before the fast. 
+ Think of a healthy suhoor you like. (Bukhari 1923\, Muslim 1095)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:35 days until Ramadan. There is blessing in suhoor\, the meal
+  before the fast. Think of a healthy suhoor you like.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-34@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270105T170000
+DTEND:20270105T171000
+SUMMARY:🌙 34 days until Ramadan
+DESCRIPTION:⏰ Ask a parent if you can practise fasting for a few hours 
+ this week\, maybe from breakfast to Dhuhr.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:34 days until Ramadan. Ask a parent if you can practise fasti
+ ng for a few hours this week\, maybe from breakfast to Dhuhr.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-33@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270106T170000
+DTEND:20270106T171000
+SUMMARY:🌙 33 days until Ramadan
+DESCRIPTION:🤲 Start a dua list. Write or draw three things you will as
+ k Allah for in Ramadan.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:33 days until Ramadan. Start a dua list. Write or draw three 
+ things you will ask Allah for in Ramadan.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-32@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270107T170000
+DTEND:20270107T171000
+SUMMARY:🌙 32 days until Ramadan
+DESCRIPTION:🚪 Jannah has a gate called Ar-Rayyan for the people who fa
+ st. Learn its name today. (Bukhari 1896\, Muslim 1152)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:32 days until Ramadan. Jannah has a gate called Ar-Rayyan for
+  the people who fast. Learn its name today.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-31@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270108T170000
+DTEND:20270108T171000
+SUMMARY:🌙 31 days until Ramadan
+DESCRIPTION:📵 Spend less time on screens today. Use the extra time for
+  Quran or helping at home.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:31 days until Ramadan. Spend less time on screens today. Use 
+ the extra time for Quran or helping at home.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-30@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270109T170000
+DTEND:20270109T171000
+SUMMARY:🌙 30 days until Ramadan
+DESCRIPTION:🕌 Try to pray all your salah on time today. It gets easier
+  every time you practise.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:30 days until Ramadan. Try to pray all your salah on time tod
+ ay. It gets easier every time you practise.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-29@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270110T170000
+DTEND:20270110T171000
+SUMMARY:🌙 29 days until Ramadan
+DESCRIPTION:🎁 The Prophet ﷺ was the most generous of people\, and ev
+ en more in Ramadan. Share something today. (Bukhari 6\, Muslim 2308)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:29 days until Ramadan. The Prophet ﷺ was the most generous 
+ of people\, and even more in Ramadan. Share something today.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-28@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270111T170000
+DTEND:20270111T171000
+SUMMARY:🌙 28 days until Ramadan
+DESCRIPTION:🎨 Draw a Ramadan calendar and hang it where everyone can s
+ ee it.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:28 days until Ramadan. Draw a Ramadan calendar and hang it wh
+ ere everyone can see it.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-27@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270112T170000
+DTEND:20270112T171000
+SUMMARY:🌙 27 days until Ramadan
+DESCRIPTION:🤝 Say sorry to someone\, or forgive someone. Start Ramadan
+  with a clean heart.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:27 days until Ramadan. Say sorry to someone\, or forgive some
+ one. Start Ramadan with a clean heart.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-26@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270113T170000
+DTEND:20270113T171000
+SUMMARY:🌙 26 days until Ramadan
+DESCRIPTION:🍽️ Help set the table today. You can be the iftar helper
+  in Ramadan.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:26 days until Ramadan. Help set the table today. You can be t
+ he iftar helper in Ramadan.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-25@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270114T170000
+DTEND:20270114T171000
+SUMMARY:🌙 25 days until Ramadan
+DESCRIPTION:😋 If you forget and eat while fasting\, you carry on with 
+ your fast. Allah gave you that food. (Bukhari 1933\, Muslim 1155)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:25 days until Ramadan. If you forget and eat while fasting\, 
+ you carry on with your fast. Allah gave you that food.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-24@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270115T170000
+DTEND:20270115T171000
+SUMMARY:🌙 24 days until Ramadan
+DESCRIPTION:🌟 Laylat al-Qadr is a night in Ramadan that is better than
+  a thousand months. Read Surah Al-Qadr today. (Quran 97:3)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:24 days until Ramadan. Laylat al-Qadr is a night in Ramadan t
+ hat is better than a thousand months. Read Surah Al-Qadr today.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-23@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270116T170000
+DTEND:20270116T171000
+SUMMARY:🌙 23 days until Ramadan
+DESCRIPTION:🧼 Practise making wudu slowly and properly today.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:23 days until Ramadan. Practise making wudu slowly and proper
+ ly today.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-22@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270117T170000
+DTEND:20270117T171000
+SUMMARY:🌙 22 days until Ramadan
+DESCRIPTION:👵 Call or visit your grandparents or a relative and ask ho
+ w they are.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:22 days until Ramadan. Call or visit your grandparents or a r
+ elative and ask how they are.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-21@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270118T170000
+DTEND:20270118T171000
+SUMMARY:🌙 21 days until Ramadan
+DESCRIPTION:🌴 The Prophet ﷺ told us to break the fast as soon as it 
+ is time. Learn when Maghrib is today. (Bukhari 1957\, Muslim 1098)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:21 days until Ramadan. The Prophet ﷺ told us to break the f
+ ast as soon as it is time. Learn when Maghrib is today.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-20@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270119T170000
+DTEND:20270119T171000
+SUMMARY:🌙 20 days until Ramadan
+DESCRIPTION:📚 Read a story of a prophet in the Learn page today.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:20 days until Ramadan. Read a story of a prophet in the Learn
+  page today.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-19@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270120T170000
+DTEND:20270120T171000
+SUMMARY:🌙 19 days until Ramadan
+DESCRIPTION:🌅 We fast so that we learn to remember Allah and do what i
+ s right. Tell someone why Muslims fast. (Quran 2:183)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:19 days until Ramadan. We fast so that we learn to remember A
+ llah and do what is right. Tell someone why Muslims fast.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-18@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270121T170000
+DTEND:20270121T171000
+SUMMARY:🌙 18 days until Ramadan
+DESCRIPTION:🧺 Choose clothes or toys you can give away before Ramadan.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:18 days until Ramadan. Choose clothes or toys you can give aw
+ ay before Ramadan.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-17@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270122T170000
+DTEND:20270122T171000
+SUMMARY:🌙 17 days until Ramadan
+DESCRIPTION:🔭 Ramadan begins when the new moon is seen. Look for the m
+ oon with your family tonight. (Bukhari 1909\, Muslim 1081)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:17 days until Ramadan. Ramadan begins when the new moon is se
+ en. Look for the moon with your family tonight.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-16@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270123T170000
+DTEND:20270123T171000
+SUMMARY:🌙 16 days until Ramadan
+DESCRIPTION:💚 Learn about Taraweeh\, the night prayer of Ramadan. Ask 
+ a parent if you can go together. (Bukhari 37\, Muslim 759)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:16 days until Ramadan. Learn about Taraweeh\, the night praye
+ r of Ramadan. Ask a parent if you can go together.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-15@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270124T170000
+DTEND:20270124T171000
+SUMMARY:🌙 15 days until Ramadan
+DESCRIPTION:🌙 Ramadan is the month when the Quran was sent down. Read 
+ a little Quran today to get ready. (Quran 2:185)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:15 days until Ramadan. Ramadan is the month when the Quran wa
+ s sent down. Read a little Quran today to get ready.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-14@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270125T170000
+DTEND:20270125T171000
+SUMMARY:🌙 14 days until Ramadan
+DESCRIPTION:🛏️ Go to bed a little earlier tonight. In Ramadan you ma
+ y wake up early for suhoor.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:14 days until Ramadan. Go to bed a little earlier tonight. In
+  Ramadan you may wake up early for suhoor.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-13@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270126T170000
+DTEND:20270126T171000
+SUMMARY:🌙 13 days until Ramadan
+DESCRIPTION:🍪 Try one day without snacks between meals. It is good pra
+ ctice for fasting.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:13 days until Ramadan. Try one day without snacks between mea
+ ls. It is good practice for fasting.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-12@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270127T170000
+DTEND:20270127T171000
+SUMMARY:🌙 12 days until Ramadan
+DESCRIPTION:🎯 Choose one good habit to keep every day in Ramadan. Tell
+  a parent what you picked.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:12 days until Ramadan. Choose one good habit to keep every da
+ y in Ramadan. Tell a parent what you picked.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-11@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270128T170000
+DTEND:20270128T171000
+SUMMARY:🌙 11 days until Ramadan
+DESCRIPTION:🧒 The companions’ children practised fasting too\, and t
+ hey had toys to help them wait. You can practise step by step. (Bukhari 
+ 1960\, Muslim 1136)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:11 days until Ramadan. The companions’ children practised f
+ asting too\, and they had toys to help them wait. You can practise step 
+ by step.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-10@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270129T170000
+DTEND:20270129T171000
+SUMMARY:🌙 10 days until Ramadan
+DESCRIPTION:💧 Drink enough water today. Your body needs it before and 
+ after fasting.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:10 days until Ramadan. Drink enough water today. Your body ne
+ eds it before and after fasting.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-9@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270130T170000
+DTEND:20270130T171000
+SUMMARY:🌙 9 days until Ramadan
+DESCRIPTION:🫙 Make a charity jar. Put in a coin whenever you can\, and
+  give it in Ramadan.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:9 days until Ramadan. Make a charity jar. Put in a coin whene
+ ver you can\, and give it in Ramadan.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-8@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270131T170000
+DTEND:20270131T171000
+SUMMARY:🌙 8 days until Ramadan
+DESCRIPTION:🗣️ When we fast\, our words fast too: no shouting and no
+  fighting. Practise kind words all day. (Bukhari 1904\, Muslim 1151)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:8 days until Ramadan. When we fast\, our words fast too: no s
+ houting and no fighting. Practise kind words all day.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-7@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270201T170000
+DTEND:20270201T171000
+SUMMARY:🌙 7 days until Ramadan
+DESCRIPTION:📖 Pick a short surah to learn before Ramadan begins. Say i
+ t three times today.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:7 days until Ramadan. Pick a short surah to learn before Rama
+ dan begins. Say it three times today.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-6@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270202T170000
+DTEND:20270202T171000
+SUMMARY:🌙 6 days until Ramadan
+DESCRIPTION:🧹 Tidy your salah corner and fold your prayer mat neatly.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:6 days until Ramadan. Tidy your salah corner and fold your pr
+ ayer mat neatly.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-5@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270203T170000
+DTEND:20270203T171000
+SUMMARY:🌙 5 days until Ramadan
+DESCRIPTION:🥣 There is blessing in suhoor\, the meal before the fast. 
+ Think of a healthy suhoor you like. (Bukhari 1923\, Muslim 1095)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:5 days until Ramadan. There is blessing in suhoor\, the meal 
+ before the fast. Think of a healthy suhoor you like.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-4@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270204T170000
+DTEND:20270204T171000
+SUMMARY:🌙 4 days until Ramadan
+DESCRIPTION:⏰ Ask a parent if you can practise fasting for a few hours 
+ this week\, maybe from breakfast to Dhuhr.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:4 days until Ramadan. Ask a parent if you can practise fastin
+ g for a few hours this week\, maybe from breakfast to Dhuhr.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-3@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270205T170000
+DTEND:20270205T171000
+SUMMARY:🌙 3 days until Ramadan
+DESCRIPTION:🤲 Start a dua list. Write or draw three things you will as
+ k Allah for in Ramadan.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:3 days until Ramadan. Start a dua list. Write or draw three t
+ hings you will ask Allah for in Ramadan.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-2@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270206T170000
+DTEND:20270206T171000
+SUMMARY:🌙 2 days until Ramadan
+DESCRIPTION:🚪 Jannah has a gate called Ar-Rayyan for the people who fa
+ st. Learn its name today. (Bukhari 1896\, Muslim 1152)
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:2 days until Ramadan. Jannah has a gate called Ar-Rayyan for 
+ the people who fast. Learn its name today.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ramadan1448-1@barakah-garden
+DTSTAMP:20270102T090000Z
+DTSTART:20270207T170000
+DTEND:20270207T171000
+SUMMARY:🌙 1 day until Ramadan
+DESCRIPTION:🎉 Ramadan may begin tomorrow! Look for the moon\, sleep ea
+ rly and get ready for suhoor.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:1 day until Ramadan. Ramadan may begin tomorrow! Look for the
+  moon\, sleep early and get ready for suhoor.
+END:VALARM
+END:VEVENT
+END:VCALENDAR

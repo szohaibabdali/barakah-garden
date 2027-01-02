@@ -692,6 +692,11 @@
   .fold-in .tt-row{padding-left:8px;padding-right:8px;}
   .rm-more .check-grid{grid-template-columns:1fr;}
   .tabbar.six,body.founder .tabbar.six{grid-template-columns:repeat(6,1fr);padding-left:4px;padding-right:4px;} .tabbar.six .tabbtn{font-size:11px;} .tabbar.six .tabbtn .ic{width:46px;}
+  .rm-count{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;background:linear-gradient(150deg,#16264B,#2F2A63);color:#fff;border-radius:20px;padding:12px 18px;margin:0 0 14px;} .rm-count .n{font-size:46px;line-height:1.05;font-weight:700;} .rm-count .t{flex:1;min-width:0;} .rm-count b{display:block;font-size:17px;font-weight:600;} .rm-count small{display:block;font-size:13px;opacity:.9;margin-top:2px;}
+  .rm-count u{display:block;margin-top:4px;text-underline-offset:3px;}
+  .rm-pts{max-height:90vh;overflow-y:auto;} .rm-pts .seg-row{margin-bottom:10px;} .rm-pts .lead{font-size:15.5px;color:var(--ink);margin-bottom:10px;} .rm-pts .tbl{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px;} .rm-pts .r{display:grid;grid-template-columns:1fr 62px 74px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink);} .rm-pts .r:last-child{border-bottom:0;} .rm-pts .r span:not(:first-child){text-align:center;} .rm-pts .r b{font-size:17px;color:#3B2E6B;} .rm-pts .r.h{background:#F1F1F6;font-size:12.5px;color:var(--ink-soft);} .rm-pts .r.big{background:#F7F5FD;font-weight:600;}
+  .rm-pts .sum{display:flex;align-items:center;gap:12px;background:#FFF8E3;border:1px solid #EBD9A0;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:14.5px;color:var(--ink);} .rm-pts .sum b{font-size:28px;color:#6B4E00;}
+  .prep{text-align:center;} .prep .moon{font-size:46px;margin:0;} .prep .big{font-size:20px;font-weight:600;color:var(--ink);margin:4px 0 14px;} .prep .step{display:flex;gap:12px;text-align:left;background:#FFF8E3;border:1px solid #EBD9A0;border-radius:16px;padding:14px;margin-bottom:12px;font-size:16px;line-height:1.45;color:var(--ink);} .prep .step span{font-size:28px;} .prep .step b{display:block;font-size:13px;color:#6B4E00;} .prep .step small{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:4px;}
   .rm-hero{background:linear-gradient(150deg,#16264B,#2F2A63);color:#fff;border-radius:22px;padding:18px 16px;text-align:center;margin-bottom:12px;}
   .rm-hero .n{font-size:58px;line-height:1.05;font-weight:700;} .rm-hero .l{font-size:17px;font-weight:600;} .rm-hero .s{font-size:13.5px;opacity:.88;margin-top:4px;}
   .rm-times{display:flex;justify-content:center;gap:10px;margin-top:12px;} .rm-times span{background:rgba(255,255,255,.14);border-radius:12px;padding:7px 12px;font-size:13px;} .rm-times b{display:block;font-size:15.5px;}
@@ -2257,6 +2262,9 @@
   /* ============ GAMES ============
      Pass-and-play on one device, or live on two phones (turn-based board games).
      A kid who wins earns points (stars + journey), up to a daily limit. */
+  // v31: "My Ramadan points" shows each child what they will earn, from their age and the family's own settings.
+  // v31: a small step a day to get ready for Ramadan, as a daily message and as phone calendar reminders (ramadan-reminders.ics).
+  // v31: big Ramadan countdown on the home page and on every child's page.
   // v30: learning and Islamic games only. Chess, board, memory and focus games live in the separate Kids Game app;
   // dice games were removed on purpose. Please don't add them back here.
   var GAMES = {
@@ -3808,6 +3816,21 @@
   ];
   /* ---- Hijri date + Ramadan mode ---- */
   var HIJRI_FMT = null, hijriCache = {};
+  // Ramadan by the Umm al-Qura calendar: first day, number of days, Hijri year
+  var RM_YEARS = [["2027-02-08",29,1448],["2028-01-28",29,1449],["2029-01-16",29,1450],["2030-01-05",30,1451],["2030-12-26",29,1452],["2031-12-16",29,1453],["2032-12-04",30,1454],["2033-11-23",30,1455],["2034-11-12",30,1456],["2035-11-01",30,1457],["2036-10-21",29,1458],["2037-10-10",30,1459],["2038-09-30",29,1460],["2039-09-19",30,1461],["2040-09-08",29,1462]];
+  function daysFrom(a, b){ return Math.round((new Date(b+'T12:00') - new Date(a+'T12:00')) / 86400000); }
+  function rmYear(k){ return RM_YEARS.filter(function(x){ return daysFrom(k, x[0]) + x[1] > 0; })[0]; }   // the one now or the next one
+  // days until day 1, also when a parent moved the start by a day. 0 = it has begun
+  function daysToRamadan(){ var k = todayStr(), x = rmYear(k), sh = rmShift(); return x ? Math.max(0, daysFrom(k, x[0]) + (sh.y === x[2] ? sh.s : 0)) : null; }
+  function startText(n){ var d = new Date(addDaysKey(todayStr(), n)+'T12:00'); return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]+', '+d.getDate()+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()]; }
+  // the big counter: days until Ramadan, then days left in Ramadan
+  function renderRamadanCount(p){
+    var on = ramadanActive(), r = on ? ramadanInfo() : null, n = on ? r.left : daysToRamadan();
+    if(on) return '<button class="rm-count" data-action="nav" data-tab="ramadan"><span class="n disp">'+(r.day ? (n || '🌙') : '🌙')+'</span><span class="t"><b>'+(r.day ? (n ? 'day'+(n>1?'s':'')+' left in Ramadan' : 'Last day of Ramadan') : 'Ramadan Mubarak!')+'</b><small>'+(r.day ? 'Today is day '+r.day+'. ' : '')+'Tap to open the Ramadan page.</small></span></button>';
+    if(!n || n > 90) return '';
+    p = p || kidsList()[0];
+    return '<button class="rm-count"'+(p ? ' data-action="rm-points" data-person="'+p.id+'"' : ' disabled')+'><span class="n disp">'+n+'</span><span class="t"><b>day'+(n>1?'s':'')+' until Ramadan 🌙</b><small>About '+startText(n)+'. The moon decides the first day.'+(p ? '<u>Tap to see what you will earn</u>' : '')+'</small></span></button>';
+  }
   function hijri(ts){
     var k = dateKey(ts);
     if(hijriCache[k] !== undefined) return hijriCache[k];
@@ -3818,6 +3841,7 @@
       HIJRI_FMT.formatToParts(new Date(ts)).forEach(function(pt){ if(pt.type==='day' || pt.type==='month' || pt.type==='year') o[pt.type] = parseInt(pt.value, 10); });
       if(o.day && o.month >= 1 && o.month <= 12) out = {d:o.day, m:o.month, y:o.year};
     }catch(e){ out = null; }
+    if(!out){ var R = rmYear(k); if(R && k >= R[0]) out = {d:daysFrom(R[0], k)+1, m:9, y:R[2]}; }   // a phone without the Hijri calendar
     hijriCache[k] = out;
     return out;
   }
@@ -3846,10 +3870,60 @@
     return null;
   }
   function daysLeftText(r){ return !r.left ? 'Last day of Ramadan' : r.left+' day'+(r.left>1?'s':'')+' left in Ramadan'; }
-  function renderRamadanBanner(){
-    var r = ramadanInfo(); if(!r) return '';
-    if(r.active) return '<button class="rm-banner rm-link" data-action="nav" data-tab="ramadan"><span class="rm-moon">🌙</span><div><b>'+(r.day ? daysLeftText(r) : 'Ramadan Mubarak!')+'</b><small>'+(r.day ? 'Today is day '+r.day+'. ' : '')+bonusLine()+' Tap to open.</small></div></button>';
-    return '<div class="rm-banner soon"><span class="rm-moon">🌙</span><div><b>Ramadan is about '+r.until+' day'+(r.until>1?'s':'')+' away</b><small>In Ramadan: '+bonusLine()+'</small></div></div>';
+  /* One small step a day before Ramadan. Facts only from the Quran, Bukhari and Muslim. */
+  var PREP_DAYS = 45, PREP_TIPS = [["🌙", "Ramadan is the month when the Quran was sent down. Read a little Quran today to get ready.", "Quran 2:185"], ["🛏️", "Go to bed a little earlier tonight. In Ramadan you may wake up early for suhoor.", ""], ["🍪", "Try one day without snacks between meals. It is good practice for fasting.", ""], ["🎯", "Choose one good habit to keep every day in Ramadan. Tell a parent what you picked.", ""], ["🧒", "The companions’ children practised fasting too, and they had toys to help them wait. You can practise step by step.", "Bukhari 1960, Muslim 1136"], ["💧", "Drink enough water today. Your body needs it before and after fasting.", ""], ["🫙", "Make a charity jar. Put in a coin whenever you can, and give it in Ramadan.", ""], ["🗣️", "When we fast, our words fast too: no shouting and no fighting. Practise kind words all day.", "Bukhari 1904, Muslim 1151"], ["📖", "Pick a short surah to learn before Ramadan begins. Say it three times today.", ""], ["🧹", "Tidy your salah corner and fold your prayer mat neatly.", ""], ["🥣", "There is blessing in suhoor, the meal before the fast. Think of a healthy suhoor you like.", "Bukhari 1923, Muslim 1095"], ["⏰", "Ask a parent if you can practise fasting for a few hours this week, maybe from breakfast to Dhuhr.", ""], ["🤲", "Start a dua list. Write or draw three things you will ask Allah for in Ramadan.", ""], ["🚪", "Jannah has a gate called Ar-Rayyan for the people who fast. Learn its name today.", "Bukhari 1896, Muslim 1152"], ["📵", "Spend less time on screens today. Use the extra time for Quran or helping at home.", ""], ["🕌", "Try to pray all your salah on time today. It gets easier every time you practise.", ""], ["🎁", "The Prophet ﷺ was the most generous of people, and even more in Ramadan. Share something today.", "Bukhari 6, Muslim 2308"], ["🎨", "Draw a Ramadan calendar and hang it where everyone can see it.", ""], ["🤝", "Say sorry to someone, or forgive someone. Start Ramadan with a clean heart.", ""], ["🍽️", "Help set the table today. You can be the iftar helper in Ramadan.", ""], ["😋", "If you forget and eat while fasting, you carry on with your fast. Allah gave you that food.", "Bukhari 1933, Muslim 1155"], ["🌟", "Laylat al-Qadr is a night in Ramadan that is better than a thousand months. Read Surah Al-Qadr today.", "Quran 97:3"], ["🧼", "Practise making wudu slowly and properly today.", ""], ["👵", "Call or visit your grandparents or a relative and ask how they are.", ""], ["🌴", "The Prophet ﷺ told us to break the fast as soon as it is time. Learn when Maghrib is today.", "Bukhari 1957, Muslim 1098"], ["📚", "Read a story of a prophet in the Learn page today.", ""], ["🌅", "We fast so that we learn to remember Allah and do what is right. Tell someone why Muslims fast.", "Quran 2:183"], ["🧺", "Choose clothes or toys you can give away before Ramadan.", ""], ["🔭", "Ramadan begins when the new moon is seen. Look for the moon with your family tonight.", "Bukhari 1909, Muslim 1081"], ["💚", "Learn about Taraweeh, the night prayer of Ramadan. Ask a parent if you can go together.", "Bukhari 37, Muslim 759"]],
+    PREP_LAST = ["🎉", "Ramadan may begin tomorrow! Look for the moon, sleep early and get ready for suhoor.", ""];
+  function prepTip(){ var n = daysToRamadan(); if(ramadanActive() || !n || n > PREP_DAYS) return null; var t = n === 1 ? PREP_LAST : PREP_TIPS[(PREP_DAYS-n) % PREP_TIPS.length]; return {n:n, ic:t[0], t:t[1], s:t[2]}; }
+  function prepKey(p){ return 'bg_prep_'+p.id; }
+  // once a day for each child: a friendly message when they open their own page
+  function showPrep(p){ var t = prepTip(); if(!t || !p || p.role !== 'kid' || state.modal || lsGet(prepKey(p)) === todayStr()) return false; lsSet(prepKey(p), todayStr()); state.modal = {type:'prep', personId:p.id}; return true; }
+  function renderPrepModal(m){
+    var p = getPerson(m.personId), t = prepTip(); if(!p || !t){ state.modal = null; return ''; }
+    return '<div class="modal-overlay" data-action="close-modal"><div class="modal-card prep" data-action="stop"><p class="moon">🌙</p><h3 class="disp">Assalamu alaikum, '+escapeHtml(p.name)+'!</h3><p class="big">'+t.n+' day'+(t.n>1?'s':'')+' until Ramadan</p>'+
+      '<div class="step"><span>'+t.ic+'</span><div><b>Today’s step</b>'+escapeHtml(t.t)+(t.s ? '<small>'+t.s+'</small>' : '')+'</div></div>'+
+      sayBtn(t.n+' day'+(t.n>1?'s':'')+' until Ramadan. Today’s step. '+t.t, 'en-GB', 'Read it to me')+
+      '<button class="btn-primary" style="margin:14px 0 8px;" data-action="close-modal">In shaa Allah, I will try</button>'+rmPointsBtn(p).replace('margin:0 0 14px','margin:0')+'</div></div>';
+  }
+  /* What this child earns in Ramadan, worked out with the same rules that give the points.
+     Ages 2-10: normal day next to a Ramadan day. Ages 11+: a Ramadan day next to a fasting day. */
+  function ramadanPointRows(p){
+    var young = bandOf(p) === 'young', I = state.data.dailyItems.filter(function(it){ return itemForPerson(it, p) && (it.section !== 'habits' || isGoodDeed(it)) && it.section !== 'routine'; }), out = [];
+    var two = function(it){ var dbl = it.id !== FAST_ID && (young || (isGoodDeed(it) && !NIGHT_IDS[it.id])); return {a: young && it.section === 'ramadan' ? null : pointsFor(it, p), b: pointsFor(it, p, dbl ? FAST_X : 1)}; };
+    var add = function(ic, n, v, big){ if(v.b) out.push({ic:ic, n:n, a:v.a, b:v.b, big:big}); };
+    var fast = I.filter(function(it){ return it.id === FAST_ID; })[0]; if(fast) add('🌙', 'One fast', young ? two(fast) : {a:null, b:pointsFor(fast, p)}, true);
+    var S = I.filter(function(it){ return it.section === 'prayers'; }), seen = {};
+    S.forEach(function(it){ var v = two(it), k = v.a+'|'+v.b; (seen[k] = seen[k] || {v:v, l:[]}).l.push(it.label); });
+    Object.keys(seen).forEach(function(k){ var x = seen[k]; add('🕌', x.l.length === S.length ? 'Each salah' : x.l.join(', '), x.v, true); });
+    I.filter(function(it){ return NIGHT_IDS[it.id]; }).forEach(function(it){ add(it.icon, it.label, two(it)); });
+    add('📖', bySurah(p) ? 'Each surah you read' : 'Each Quran page', bySurah(p) ? {a:teenVal('surah'), b:teenVal('surah')*FAST_X} : {a:quranPtsFor(p,1), b:quranPtsFor(p,1)*FAST_X});
+    I.filter(function(it){ return isGoodDeed(it) && it.section !== 'prayers' && !NIGHT_IDS[it.id]; }).forEach(function(it){ add(it.icon, it.label, two(it)); });
+    return out;
+  }
+  function renderRamadanPoints(m){
+    var p = getPerson(m.personId) || kidsList()[0]; if(!p){ state.modal = null; return ''; }
+    var young = bandOf(p) === 'young', R = ramadanPointRows(p), f = R.filter(function(x){ return x.n === 'One fast'; })[0], night = state.data.dailyItems.filter(function(it){ return it.id === 'rm_prayer' && itemForPerson(it, p); })[0];
+    var S = state.data.dailyItems.filter(function(it){ return it.section === 'prayers' && itemForPerson(it, p); }), five = S.reduce(function(a, it){ return a + pointsFor(it, p, FAST_X); }, 0), nt = night ? pointsFor(night, p, young ? FAST_X : 1) : 0, sum = (f ? f.b : 0) + five + nt;
+    var say = escapeHtml(p.name)+', in Ramadan '+(young ? 'you get double points every day. ' : 'your good deeds get double points on the days you fast. ')+(f ? 'One fast gives '+f.b+' points. ' : '')+(S.length ? 'Each salah gives '+pointsFor(S[0], p, FAST_X)+' points'+(young ? '. ' : ' when you fast. ') : '')+(sum ? 'A day with a fast, every salah'+(nt ? ' and Taraweeh' : '')+' gives '+sum+' points.' : '');
+    return '<div class="modal-overlay" data-action="close-modal"><div class="modal-card rm-pts" data-action="stop"><h3 class="disp">🌙 '+escapeHtml(p.name)+'’s points in Ramadan</h3>'+
+      (kidsList().length > 1 ? '<div class="seg-row">'+kidsList().map(function(k){ return '<button class="seg-btn '+(k.id === p.id ? 'active' : '')+'" data-action="rm-points" data-person="'+k.id+'">'+escapeHtml(k.name)+'</button>'; }).join('')+'</div>' : '')+
+      '<p class="lead">'+(young ? 'You get <b>double points every day</b> of Ramadan, even if you don’t fast.' : 'Your good deeds get <b>double points on the days you fast</b>.')+'</p>'+
+      '<div class="tbl"><div class="r h"><span></span><span>'+(young ? 'Now' : 'Not fasting')+'</span><span>'+(young ? 'In Ramadan' : 'Fasting day')+'</span></div>'+
+        R.map(function(x){ return '<div class="r'+(x.big?' big':'')+'"><span>'+x.ic+' '+escapeHtml(x.n)+'</span><span>'+(x.a == null ? '–' : x.a)+'</span><span><b>'+x.b+'</b></span></div>'; }).join('')+'</div>'+
+      (sum ? '<div class="sum"><b>+'+sum+'</b><span>'+(f ? 'for one day with a fast, ' : 'for one day with ')+'every salah on time'+(nt ? ' and Taraweeh' : '')+'</span></div>' : '')+
+      '<p class="quest-sub">'+(young ? 'Chores and your timetable count double too'+(capFor(p) ? ', up to '+capFor(p)+' ⭐ a day' : '')+'. Learning and games stay the same.' : 'Taraweeh and Salat ut-Tasbeeh are never doubled. Chores, timetable, learning and games stay the same.')+(isGrowth('prayers') ? ' Salah, fasting and good deeds grow your garden 🌱.' : '')+'</p>'+
+      sayBtn(say, 'en-GB', 'Read it to me')+'<button class="btn-primary" style="margin-top:12px;" data-action="close-modal">Close</button></div></div>';
+  }
+  gameActions['rm-points'] = function(el){ state.modal = {type:'rmPoints', personId:el.dataset.person}; render(); };
+  function rmPointsBtn(p){ return '<button class="btn-secondary" style="width:100%;margin:0 0 14px;" data-action="rm-points" data-person="'+p.id+'">🌟 See my points in Ramadan</button>'; }
+  function renderPrepCard(){ var t = prepTip(); return t ? '<div class="rm-banner"><span class="rm-moon">'+t.ic+'</span><div><b>Get ready for Ramadan</b><small>'+escapeHtml(t.t)+(t.s ? ' ('+t.s+')' : '')+'</small></div></div>' : ''; }
+  // parents: put the steps in the phone's own calendar, so it reminds them with the app closed
+  function renderPrepReminders(){
+    var x = rmYear(todayStr()), t = prepTip(); if(!t || x[2] !== 1448) return '';
+    return '<div class="card"><p class="field-label">🔔 Ramadan reminders on this phone</p><p style="font-size:13px;color:var(--ink-soft);margin-bottom:10px;">Adds one small step a day to this phone’s calendar at 5:00 PM until Ramadan, so it reminds your kids even when the app is closed. Do this on each phone that should remind them.</p><a class="btn-primary" style="display:block;text-align:center;text-decoration:none;" href="ramadan-reminders.ics">Add to calendar</a></div>';
+  }
+  function renderRamadanBonusLine(){
+    if(!ramadanActive()) return renderPrepCard();
+    return '<div class="rm-banner"><span class="rm-moon">🌙</span><div><b>Ramadan bonus</b><small>'+bonusLine()+'</small></div></div>';
   }
 
   /* ---- Ramadan double points ----
@@ -3927,7 +4001,7 @@
       '<div class="rm-times"><span>Fast starts (Fajr)<b>'+fmtMins(t.fajr)+'</b></span><span>Iftar (Maghrib)<b>'+fmtMins(t.maghrib)+'</b></span></div></div>';
     if(fast) h += '<button class="rm-fast'+(on?' on':'')+'" data-action="toggle-item" data-person="'+p.id+'" data-item="'+FAST_ID+'"><span class="e">'+(done?'✅':pend?'⏳':'🌙')+'</span><span class="t"><b>'+(done ? 'Fast approved, MashaAllah!' : pend ? 'Fasting today' : 'I am fasting today')+'</b><small>'+
       (done ? (y ? 'May Allah accept it' : 'Your good deeds count double today') : pend ? (y ? '' : 'Your good deeds count double. ')+'A parent will approve it. Tap again to cancel' : 'Practice fasts count too')+'</small></span><span class="p">'+ptsTag(fast, p, log)+'</span></button>';
-    h += renderDoubleInfo(p, on);
+    h += renderDoubleInfo(p, on)+rmPointsBtn(p);
     if(salah.length) h += '<p class="section-title">Salah today'+tag+'</p>'+renderQuestGrid(p, salah);
     var night = more.filter(function(it){ return NIGHT_IDS[it.id]; });
     if(night.length){
@@ -7051,7 +7125,7 @@
       (isExcused(p) ? '<div class="note-box">😷 Today is a rest day. Your 🔥 streak is safe.</div>' : '')+
       renderPastPerfect(p) + (!log.perfectGiven && g.goal && allTasksDone(p) ? '<button class="star-bonus-btn" style="margin-bottom:14px;" data-action="claim-perfect-day" data-person="'+p.id+'">🌟 Claim your Perfect Day</button>' : '') +
       renderMissionCards(p) +
-      renderFastNote(p) +
+      renderRamadanCount(p) + renderPrepCard() + renderFastNote(p) +
       '<p class="section-title" style="margin-top:6px;">'+(pend ? 'Do now <span style="font-weight:400;font-size:13.5px;color:var(--ink-soft);">⏳ '+pend+' waiting for a parent</span>' : 'Do now')+'</p>' + renderNow(p) +
       '<p class="section-title">All my quests</p>';
     var folds = ['prayers','routine','habits','azkar','charity'].map(function(key){
@@ -7063,7 +7137,7 @@
         return key==='routine' ? renderTimetableCard(p) : (key==='prayers' ? renderPrayerStrip() : '') + renderQuestGrid(p, list); });
     }).join('');
     html += folds + fold('quran', '📖', 'My Quran', bySurah(p) ? surahCount(p)+' of 114 surahs' : 'page '+((p.quran||{}).page||0), false, function(){ return renderQuranCard(p); }) + renderVoiceKidButton();
-    setTimeout(function(){ checkCelebrations(p); if(state.modal && state.modal.type==='celebrate') render(); }, 0);
+    setTimeout(function(){ checkCelebrations(p); if(state.modal && state.modal.type==='celebrate') render(); else if(state.route.name==='quests' && showPrep(p)) render(); }, 0);
     return html;
   }
 
@@ -7075,7 +7149,7 @@
     return '<div class="starline"><span class="em">🌟</span><div><b>'+(w || 'Wide open')+'</b><p>'+(w ? 'leading Star of the Week, until '+weekEndLabel() : 'Star of the Week')+(d ? '<br>Daily Star today: '+d : '')+'</p></div></div>';
   }
   function renderHomeRest(parents){
-    return renderStarLine() + renderReportPrompt() + renderRamadanBanner() + renderJarHome() + (feat('memories') ? renderMemoryHomeCard() : '') + (state.data.learnOn ? renderGemCard(null, true) : '')+
+    return renderStarLine() + renderReportPrompt() + renderRamadanBonusLine() + renderJarHome() + (feat('memories') ? renderMemoryHomeCard() : '') + (state.data.learnOn ? renderGemCard(null, true) : '')+
       (parents.length ? '<p class="section-title">Parents</p><div class="parents">'+parents.map(function(p){ return '<button class="pp" data-action="open-person" data-person="'+p.id+'">'+faceFor(p,42)+'<span class="pp-txt"><b>'+escapeHtml(p.name)+'</b><small>My checklist</small></span></button>'; }).join('')+'</div>' : '')+
       (isStandalone() ? '' : '<button class="btn-secondary" style="width:100%;margin-top:14px;" data-action="install-app">📲 Put this app on your home screen</button>');
   }
@@ -7086,7 +7160,7 @@
     var kids = kidsList(), np = nextPrayer();
     return '<div class="screen"><div class="hh"><div class="g"><p>Assalamu alaikum</p><h1 class="disp">'+getGreeting()+'</h1>'+(hijriLabel() ? '<p>'+hijriLabel()+'</p>' : '')+'</div>'+lockBtn()+'</div>'+
       '<div class="pray"><span>🕌</span><span><b>'+np.name+'</b> at '+fmtMins(np.at)+'</span><span>'+inText(np.inMin)+'</span></div>'+
-      renderGetStarted()+
+      renderRamadanCount()+renderGetStarted()+
       (kids.length ? kids.map(function(k){ var g = dayGoal(k), w = pendingCount(k);
         return '<button class="kidrow" style="--k:'+ACCENTS[k.accent]+'" data-action="open-person" data-person="'+k.id+'">'+heroSVG(k,60)+'<span style="flex:1;min-width:0;"><span class="kn">'+escapeHtml(k.name)+'</span>'+
           '<span class="goalbar" style="display:block;"><i style="width:'+(g.goal?Math.round(g.got/g.goal*100):0)+'%"></i></span>'+
@@ -7104,7 +7178,7 @@
         return '<button class="plot" data-action="open-person" data-person="'+k.id+'">'+(mail ? '<span class="mark">💌</span>' : isBirthday(k) ? '<span class="mark">🎂</span>' : '')+
           '<span class="tree">'+treeSVG(stage, ACCENTS[k.accent], hashSeed(k.id)).replace(/#3F7D58/g, '#8CCB94')+'</span><span class="face">'+heroSVG(k, 54)+petEmoji(k)+'</span>'+
           '<span class="pn">'+escapeHtml(k.name)+'</span><span class="pc">'+g.got+' of '+g.goal+' today</span></button>'; }).join('')+'</div></div>'+
-      (kids.length ? '' : noKids()) + renderHomeRest(parentsList())+'</div>';
+      (kids.length ? '' : noKids()) + renderRamadanCount() + renderHomeRest(parentsList())+'</div>';
   }
 
   /* ================= Learn a skill: lessons inside Games =================
@@ -7704,6 +7778,7 @@
         '<p style="font-size:13px;color:var(--ink-soft);margin-bottom:10px;">How many points equal '+escapeHtml(state.data.currency)+' 1 when kids convert. Also sets the money price of rewards that don’t have their own.</p>'+
         '<div class="stepper"><button data-action="rate-dec">−</button><span class="val disp">'+state.data.pointsPerCurrency+'</span><button data-action="rate-inc">+</button></div>'+
         '<p class="stage-progress-note" style="text-align:center;">'+ptsLabel(state.data.pointsPerCurrency)+' = '+escapeHtml(state.data.currency)+' 1 · 2,000 pts = '+escapeHtml(state.data.currency)+' '+fmtMoney(pointsToCash(2000))+'</p></div>'+
+      renderPrepReminders()+
       renderGameSettings()+
       renderPrayerSettings()+
       '<div class="card"><p class="field-label">\uD83D\uDCD6 Quran points</p>'+
@@ -7726,6 +7801,8 @@
     var m = state.modal;
     if(!m) return '';
     if(m.type==='celebrate') return renderCelebrateModal(m);
+    if(m.type==='prep') return renderPrepModal(m);
+    if(m.type==='rmPoints') return renderRamadanPoints(m);
     if(m.type==='salahWhen') return renderSalahModal(m);
     if(m.type==='moneyEntry'){
       var person = getPerson(m.personId);
